@@ -1,0 +1,18 @@
+{
+	"id": "case_01",
+	"title": "The Locked Room",
+	"brief": "Mr.Verma was found dead in his study room. The door was locked from inside, the window was open. Three people were in the house that night.",
+	"suspects": [
+		{"id": "s1", "name": "Naina Verma", "role": "Daughter", "statement": "I was in my room all evening. I heard nothing."},
+		{"id": "s2", "name": "Ravi", "role": "Driver", "statement": "I parked the car at 10 and went to the quarters."},
+		{"id": "s3", "name": "Mrs Verma", "role": "Wife", "statement": "I took my sleeping pill at 9 and slept through."}
+	],
+	"clues":  [
+		{"id": "c1", "name": "Study Clock", "detail": "Stopped at 11:20, glass cracked, hands bent backwards."},
+		{"id": "c2", "name": "Window latch", "detail": "Broken from inside. Wet footprints on the sill lead in, not out."},
+		{"id": "c3", "name": "Gate log", "detail": "The car left at 11:05 and came back 11:40."},
+		{"id": "c4", "name": "Sleeping pills", "detail": "Bottle still sealed, prescribed last week."},
+		{"id": "c5", "name": "Torn glove", "detail": "One large leather glove, caught on the window latch."},
+	],
+	"solution": {"culprit": "s2", "required_clues":  ["c2", "c3", "c5"]}
+}

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://u1xwmrsnjr4h"]
+
+[node name="main" type="Control" unique_id=1135690801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=32198151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBox" unique_id=659977883]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Brief" type="Label" parent="VBox" unique_id=524842524]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SuspectList" type="VBoxContainer" parent="VBox" unique_id=1603734783]
+layout_mode = 2
+
+[node name="Cluelist" type="VBoxContainer" parent="VBox" unique_id=311829814]
+layout_mode = 2
+
+[node name="AccuseButton" type="Button" parent="VBox" unique_id=1938192161]
+layout_mode = 2
+text = "Accuse
+"
+
+[node name="Result" type="Label" parent="VBox" unique_id=1868850037]
+layout_mode = 2
