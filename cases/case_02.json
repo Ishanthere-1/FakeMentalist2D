@@ -1,0 +1,33 @@
+{
+	"id": "case_02",
+	"title": "The Last Train",
+	"brief": "Station master Bansal was found on dead on platform one at 11:40 PM, ten minutes after the last train left. Three people were still at the station.",
+	"suspects": [
+		{"id": "s1", 
+		"name": "Aarav",
+		"role": "Porter",
+		"statement": "I was loading goods on platform two the whole time.",
+		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the frist class coaches."}},
+		{
+		"id": "s2",
+		"name": "Meera", 
+		"role": "Tea Stall",
+		"statement": "I shut the stall at half ten and went home.",
+		"reactions": {"c3": "Those glasses are not mine.", "c4": "Anyone could have dropped a key in that drain."} },
+		{
+		"id": "s3",
+		"name": "Inspector Rathore",
+		"role": "Passenger",
+		"statement": "I waited in the first class room and never met him.",
+		"reactions": {"c2": "My ticket? I still have it.", "c5": "Big boots, not mine."}
+		}
+	 ],
+	"clues": [
+  { "id": "c1", "name": "Platform clock", "detail": "Stopped at 11:25, chai stain on the glass." },
+  { "id": "c2", "name": "Torn ticket", "detail": "Half a first class ticket, under the bench." },
+  { "id": "c3", "name": "Two glasses", "detail": "On the stall counter, one still warm at 11:35." },
+  { "id": "c4", "name": "Locker key", "detail": "Station cash locker key, in the drain behind the tea stall." },
+  { "id": "c5", "name": "Footprints", "detail": "Wet prints, size nine, from the stall to the signal box." }
+ ],
+ "solution": { "culprit": "s2", "required_clues": ["c1", "c3", "c4"] }
+}

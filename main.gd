@@ -7,7 +7,7 @@ const RED := Color("ff2519ff")
 var reactions := {}
 
 func _ready() -> void:
-	var file := FileAccess.open("res://cases/case_01.json", FileAccess.READ)
+	var file := FileAccess.open("res://cases/case_02.json", FileAccess.READ)
 	if file == null:
 		$VBox/Result.text = "Could not open the case file."
 		return
