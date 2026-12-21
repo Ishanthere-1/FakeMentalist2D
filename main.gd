@@ -1,0 +1,56 @@
+extends Control
+
+var case_data := {}
+var picked_suspect := ""
+
+func _ready() -> void:
+	var file := FileAccess.open("res://cases/case_01.json", FileAccess.READ)
+	if file == null:
+		$VBox/Result.text = "Could not open the case file."
+		return
+	case_data = JSON.parse_string(file.get_as_text())
+	$VBox/Title.text = case_data["title"]
+	$VBox/Brief.text = case_data["brief"]
+	build_suspects()
+	build_clues()
+	$VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
+
+func build_clues() -> void:
+	for c in case_data["clues"]:
+		var cb := CheckBox.new()
+		cb.text = c["name"] + ":" + c["detail"]
+		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cb.set_meta("clue_id",c["id"])
+		$VBox/Cluelist.add_child(cb)
+
+func build_suspects() -> void:
+	var group:= ButtonGroup.new()
+	for s in case_data["suspects"]:
+		var b := Button.new()
+		b.text = s["name"] + "-" + s["role"]
+		b.toggle_mode = true
+		b.button_group = group
+		b.tooltip_text = s["statement"]
+		b.pressed.connect(pick_suspect.bind(s["id"]))
+		$VBox/SuspectList.add_child(b)
+
+func pick_suspect(id:String) -> void:
+	picked_suspect = id
+
+func _on_accuse_button_pressed() -> void:
+	if picked_suspect == "":
+		$VBox/Result.text = "Pick a suspect first."
+		return
+	var solution: Dictionary = case_data["solution"]
+	var presented := []
+	for cb in $VBox/Cluelist.get_children():
+		if cb.button_pressed:
+			presented.append(cb.get_meta("clue_id"))
+		if picked_suspect != solution["culprit"]:
+			$VBox/Result.text = "Wrong person. That's not who did it."
+			return
+	for need in solution["required_clues"]:
+		if not presented.has(need):
+			$VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
+			return
+			$VBox/Result.text = "Case closed. You got them, and you proved it."
