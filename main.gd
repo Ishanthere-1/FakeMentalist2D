@@ -4,6 +4,7 @@ var case_data := {}
 var picked_suspect := ""
 const INK := Color("#1C1A17")
 const RED := Color("ff2519ff")
+var reactions := {}
 
 func _ready() -> void:
 	var file := FileAccess.open("res://cases/case_01.json", FileAccess.READ)
@@ -36,6 +37,7 @@ func build_clues() -> void:
 		cb.text = c["name"] + ":" + c["detail"]
 		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cb.set_meta("clue_id",c["id"])
+		cb.toggled.connect(show_reaction.bind(c["id"]))
 		$VBox/Cluelist.add_child(cb)
 
 func build_suspects() -> void:
@@ -53,6 +55,10 @@ func pick_suspect(id:String, line:String) -> void:
 	picked_suspect = id
 	$VBox/Statement.text = line
 	$VBox/Result.text = ""
+	reactions =  {}
+	for s in case_data["suspects"]:
+		if s["id"] == id:
+			reactions = s.get("reactions", {})
 
 func _on_accuse_button_pressed() -> void:
 	if picked_suspect == "":
@@ -71,3 +77,11 @@ func _on_accuse_button_pressed() -> void:
 			$VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
 	$VBox/Result.text = "Case closed. You got them, and you proved it."
+
+func show_reaction(on: bool, clue_id: String) -> void:
+	if not on:
+		return
+	if reactions.has(clue_id):
+		$VBox/Statement.text = reactions[clue_id]
+	else:
+		$VBox/Statement.text = "They have nothing to say about that."
