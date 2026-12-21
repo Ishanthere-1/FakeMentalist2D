@@ -39,6 +39,9 @@ autowrap_mode = 3
 [node name="SuspectList" type="VBoxContainer" parent="VBox" unique_id=1603734783]
 layout_mode = 2
 
+[node name="Statement" type="Label" parent="VBox" unique_id=1231783794]
+layout_mode = 2
+
 [node name="Cluelist" type="VBoxContainer" parent="VBox" unique_id=311829814]
 layout_mode = 2
 

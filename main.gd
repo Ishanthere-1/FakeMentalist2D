@@ -46,11 +46,13 @@ func build_suspects() -> void:
 		b.toggle_mode = true
 		b.button_group = group
 		b.tooltip_text = s["statement"]
-		b.pressed.connect(pick_suspect.bind(s["id"]))
+		b.pressed.connect(pick_suspect.bind(s["id"], s["statement"]))
 		$VBox/SuspectList.add_child(b)
 
-func pick_suspect(id:String) -> void:
+func pick_suspect(id:String, line:String) -> void:
 	picked_suspect = id
+	$VBox/Statement.text = line
+	$VBox/Result.text = ""
 
 func _on_accuse_button_pressed() -> void:
 	if picked_suspect == "":
@@ -61,11 +63,11 @@ func _on_accuse_button_pressed() -> void:
 	for cb in $VBox/Cluelist.get_children():
 		if cb.button_pressed:
 			presented.append(cb.get_meta("clue_id"))
-		if picked_suspect != solution["culprit"]:
-			$VBox/Result.text = "Wrong person. That's not who did it."
-			return
+	if picked_suspect != solution["culprit"]:
+		$VBox/Result.text = "Wrong person. That's not who did it."
+		return
 	for need in solution["required_clues"]:
 		if not presented.has(need):
 			$VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
-			$VBox/Result.text = "Case closed. You got them, and you proved it."
+	$VBox/Result.text = "Case closed. You got them, and you proved it."
