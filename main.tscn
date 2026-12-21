@@ -11,6 +11,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ig7tw")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=919684197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.92941177, 0.89411765, 0.827451, 1)
+
 [node name="VBox" type="VBoxContainer" parent="." unique_id=32198151]
 layout_mode = 1
 anchors_preset = 15

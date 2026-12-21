@@ -2,6 +2,8 @@ extends Control
 
 var case_data := {}
 var picked_suspect := ""
+const INK := Color("#1C1A17")
+const RED := Color("ff2519ff")
 
 func _ready() -> void:
 	var file := FileAccess.open("res://cases/case_01.json", FileAccess.READ)
@@ -11,6 +13,19 @@ func _ready() -> void:
 	case_data = JSON.parse_string(file.get_as_text())
 	$VBox/Title.text = case_data["title"]
 	$VBox/Brief.text = case_data["brief"]
+	var t := Theme.new()
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		t.set_color(state, "Label", INK)
+		t.set_color(state, "Button", INK)
+		t.set_color(state, "CheckBox", INK)
+		t.set_color("font_hover_color", "Button", RED)
+		t.set_color("font_pressed_color", "Button", RED)
+		t.set_color("font_hover_color", "CheckBox", RED)
+		t.set_color("font_pressed_color", "CheckBox", RED)
+	theme = t
+	$VBox/Title.add_theme_color_override("font_color", INK)
+	$VBox/Brief.add_theme_color_override("font_color", INK)
+	$VBox/Result.add_theme_color_override("font_color", INK)
 	build_suspects()
 	build_clues()
 	$VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
