@@ -11,11 +11,12 @@ var reactions := {}
 func _ready() -> void:
 	var file := FileAccess.open("res://cases/case_02.json", FileAccess.READ)
 	if file == null:
-		$VBox/Result.text = "Could not open the case file."
+		$SidePanel/VBox/Result.text = "Could not open the case file."
 		return
 	case_data = JSON.parse_string(file.get_as_text())
-	$VBox/Title.text = case_data["title"]
-	$VBox/Brief.text = case_data["brief"]
+	$SidePanel/VBox/Title.text = case_data["title"]
+	$SidePanel/VBox/Title.text = case_data["title"]
+	$SidePanel/VBox/Brief.text = case_data["brief"]
 	var t := Theme.new()
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		t.set_color(state, "Label", INK)
@@ -26,12 +27,12 @@ func _ready() -> void:
 		t.set_color("font_hover_color", "CheckBox", RED)
 		t.set_color("font_pressed_color", "CheckBox", RED)
 	theme = t
-	$VBox/Title.add_theme_color_override("font_color", INK)
-	$VBox/Brief.add_theme_color_override("font_color", INK)
-	$VBox/Result.add_theme_color_override("font_color", INK)
+	$SidePanel/VBox/Title.add_theme_color_override("font_color", INK)
+	$SidePanel/VBox/Brief.add_theme_color_override("font_color", INK)
+	$SidePanel/VBox/Result.add_theme_color_override("font_color", INK)
 	build_suspects()
 	build_clues()
-	$VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
+	$SidePanel/VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
@@ -43,7 +44,7 @@ func build_clues() -> void:
 		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cb.set_meta("clue_id",c["id"])
 		cb.toggled.connect(show_reaction.bind(c["id"]))
-		$VBox/Cluelist.add_child(cb)
+		$SidePanel/VBox/Cluelist.add_child(cb)
 
 func build_suspects() -> void:
 	var group:= ButtonGroup.new()
@@ -54,13 +55,13 @@ func build_suspects() -> void:
 		b.button_group = group
 		b.tooltip_text = s["statement"]
 		b.pressed.connect(pick_suspect.bind(s["id"], s["statement"], s["name"]))
-		$VBox/SuspectList.add_child(b)
+		$SidePanel/VBox/SuspectList.add_child(b)
 
 func pick_suspect(id:String, line:String, who: String) -> void:
 	picked_suspect = id
 	picked_name = who
 	picked_line = line
-	$VBox/Result.text = ""
+	$SidePanel/VBox/Result.text = ""
 	reactions = {}
 	for s in case_data["suspects"]:
 		if s["id"] == id:
@@ -69,21 +70,21 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 
 func _on_accuse_button_pressed() -> void:
 	if picked_suspect == "":
-		$VBox/Result.text = "Pick a suspect first."
+		$SidePanel/VBox/Result.text = "Pick a suspect first."
 		return
 	var solution: Dictionary = case_data["solution"]
 	var presented := []
-	for cb in $VBox/Cluelist.get_children():
+	for cb in $SidePanel/VBox/Cluelist.get_children():
 		if cb.button_pressed:
 			presented.append(cb.get_meta("clue_id"))
 	if picked_suspect != solution["culprit"]:
-		$VBox/Result.text = "Wrong person. That's not who did it."
+		$SidePanel/VBox/Result.text = "Wrong person. That's not who did it."
 		return
 	for need in solution["required_clues"]:
 		if not presented.has(need):
-			$VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
+			$SidePanel/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
-	$VBox/Result.text = "Case closed. You got them, and you proved it."
+	$SidePanel/VBox/Result.text = "Case closed. You got them, and you proved it."
 
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
@@ -104,7 +105,7 @@ func _on_present() -> void:
 	if picked_name == "":
 		return
 	var shown := ""
-	for cb in $VBox/Cluelist.get_children():
+	for cb in $SidePanel/VBox/Cluelist.get_children():
 		if cb.button_pressed:
 			shown = cb.get_meta("clue_id")
 	if shown == "":
