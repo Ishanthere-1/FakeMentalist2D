@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dlkys42vsiju1" path="res://dialogue.gd" id="1_kp46k"]
 [ext_resource type="AudioStream" uid="uid://uh5f2md8sdy" path="res://soundreality-keyboard-typing-sfx-525007.mp3" id="2_oi3j2"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfvix"]
+
 [node name="Dialogue" type="Control" unique_id=1126457674]
 layout_mode = 3
 anchors_preset = 15
@@ -21,17 +23,21 @@ anchor_bottom = 1.0
 offset_top = -207.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kfvix")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2021667867]
 layout_mode = 2
 
 [node name="NamePlate" type="Label" parent="PanelContainer/VBoxContainer" unique_id=448944260]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.27450982, 0.23137255, 0.14901961, 1)
+horizontal_alignment = 1
 
 [node name="DialogueText" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1860180854]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.2756231, 0.23253492, 0.14902493, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=637567012]
 visible = false

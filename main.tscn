@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ctl5n8lb7mxv5" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dtj4f3500rjhl" path="res://dialogue.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://db1o8r1rj6o4r" path="res://download (1).jpg" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://cs8wm6y8aftbe" path="res://A-dutysmile.png" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://dwg1pjwou2kc2" path="res://B-dutysmile.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c7ewxhaeb55tu" path="res://download (2).jpg" id="3_272bh"]
+[ext_resource type="Texture2D" uid="uid://bb2o1lbcdfhsk" path="res://download (3).jpg" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://wlrhppxmvprh" path="res://Dasha-dutysmile.png" id="4_272bh"]
 
 [node name="main" type="Control" unique_id=1135690801]
@@ -23,6 +26,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.92941177, 0.89411765, 0.827451, 1)
+
+[node name="SideBack" type="TextureRect" parent="." unique_id=1683461983]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -106.0
+offset_right = 298.0
+offset_bottom = 647.0
+texture = ExtResource("2_7mycd")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RoomBack" type="TextureRect" parent="." unique_id=2024377139]
+layout_mode = 0
+offset_left = 300.0
+offset_top = -121.0
+offset_right = 1154.0
+offset_bottom = 443.0
+texture = ExtResource("3_272bh")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="BubbleBack" type="TextureRect" parent="." unique_id=977032003]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 441.0
+offset_right = 1153.0
+offset_bottom = 644.0
+texture = ExtResource("4_5vw27")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="SidePanel" type="PanelContainer" parent="." unique_id=1887285878]
 layout_mode = 0
