@@ -2,6 +2,7 @@ extends Control
 
 var case_data := {}
 var picked_suspect := ""
+var picked_name := ""
 const INK := Color("#1C1A17")
 const RED := Color("ff2519ff")
 var reactions := {}
@@ -48,17 +49,18 @@ func build_suspects() -> void:
 		b.toggle_mode = true
 		b.button_group = group
 		b.tooltip_text = s["statement"]
-		b.pressed.connect(pick_suspect.bind(s["id"], s["statement"]))
+		b.pressed.connect(pick_suspect.bind(s["id"], s["statement"], s["name"]))
 		$VBox/SuspectList.add_child(b)
 
-func pick_suspect(id:String, line:String) -> void:
+func pick_suspect(id:String, line:String, who: String) -> void:
 	picked_suspect = id
-	$VBox/Statement.text = line
+	picked_name = who
 	$VBox/Result.text = ""
-	reactions =  {}
+	reactions = {}
 	for s in case_data["suspects"]:
 		if s["id"] == id:
 			reactions = s.get("reactions", {})
+	$Dialogue.say(who, line)
 
 func _on_accuse_button_pressed() -> void:
 	if picked_suspect == "":
@@ -81,7 +83,4 @@ func _on_accuse_button_pressed() -> void:
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
 		return
-	if reactions.has(clue_id):
-		$VBox/Statement.text = reactions[clue_id]
-	else:
-		$VBox/Statement.text = "They have nothing to say about that."
+	$Dialogue.say(picked_name, reactions.get(clue_id, "They have nothing to say about that"))

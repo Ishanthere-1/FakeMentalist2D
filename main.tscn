@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://u1xwmrsnjr4h"]
 
 [ext_resource type="Script" uid="uid://ctl5n8lb7mxv5" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dtj4f3500rjhl" path="res://dialogue.tscn" id="2_0xm2m"]
 
 [node name="main" type="Control" unique_id=1135690801]
 layout_mode = 3
@@ -52,3 +53,7 @@ text = "Accuse
 
 [node name="Result" type="Label" parent="VBox" unique_id=1868850037]
 layout_mode = 2
+
+[node name="Dialogue" parent="." unique_id=1126457674 instance=ExtResource("2_0xm2m")]
+layout_mode = 1
+mouse_filter = 2
