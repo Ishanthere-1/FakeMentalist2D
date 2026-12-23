@@ -142,3 +142,9 @@ func end_game(text: String) -> void:
 	$EndScreen/EndLabel.text = text
 	var tw := create_tween()
 	tw.tween_property($EndScreen, "modulate:a", 1.0, 0.8)
+	if not $EndScreen.gui_input.is_connected(_on_end_click):
+		$EndScreen.gui_input.connect(_on_end_click)
+
+func _on_end_click(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		get_tree().reload_current_scene()

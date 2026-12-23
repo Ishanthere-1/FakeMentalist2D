@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b6txn1y13xxi1"]
+
+[ext_resource type="Texture2D" uid="uid://d2qvkpycshuug" path="res://gp cover.jpg" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://djsxpdtk437ea" path="res://menu.gd" id="1_ouk20"]
+
+[sub_resource type="FontFile" id="FontFile_51fql"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/80/0/ascent = 0.0
+cache/0/80/0/descent = 0.0
+cache/0/80/0/underline_position = 0.0
+cache/0/80/0/underline_thickness = 0.0
+cache/0/80/0/scale = 1.0
+
+[node name="Menu" type="Control" unique_id=1140681253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=621690120]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_lti8b")
+
+[node name="Title" type="Label" parent="." unique_id=1584350511]
+layout_mode = 0
+offset_left = 250.0
+offset_right = 970.0
+offset_bottom = 219.0
+theme_override_fonts/font = SubResource("FontFile_51fql")
+theme_override_font_sizes/font_size = 80
+text = "FAKE MENTALIST 2D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuBox" type="VBoxContainer" parent="." unique_id=678114621]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 206.0
+offset_right = 873.0
+offset_bottom = 561.0
+alignment = 1
+
+[node name="StartButton" type="Button" parent="MenuBox" unique_id=664355960]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "START"
+
+[node name="QuitButton" type="Button" parent="MenuBox" unique_id=445215551]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "QUIT"
