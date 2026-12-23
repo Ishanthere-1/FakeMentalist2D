@@ -7,7 +7,7 @@
 		"name": "Aarav",
 		"role": "Porter",
 		"statement": "I was loading goods on platform two the whole time.",
-		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the frist class coaches."}},
+		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the first class coaches."}},
 		{
 		"id": "s2",
 		"name": "Meera", 

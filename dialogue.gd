@@ -1,6 +1,7 @@
 extends Control
 
 func say(speaker: String, line: String) -> void:
+	$PanelContainer/VBoxContainer/HBoxContainer.visible = true
 	$PanelContainer/VBoxContainer/NamePlate.text = speaker
 	var t: RichTextLabel = $PanelContainer/VBoxContainer/DialogueText
 	t.text = line 

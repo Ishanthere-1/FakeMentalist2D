@@ -33,5 +33,28 @@ custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=637567012]
+visible = false
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+alignment = 1
+
+[node name="TalkButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1241386172]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Talk
+"
+
+[node name="AskButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=357282806]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Ask about
+"
+
+[node name="PresentButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=888681191]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Present item"
+
 [node name="TypingSound" type="AudioStreamPlayer2D" parent="." unique_id=1809812370]
 stream = ExtResource("2_oi3j2")

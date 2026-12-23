@@ -3,6 +3,7 @@ extends Control
 var case_data := {}
 var picked_suspect := ""
 var picked_name := ""
+var picked_line = ""
 const INK := Color("#1C1A17")
 const RED := Color("ff2519ff")
 var reactions := {}
@@ -31,6 +32,9 @@ func _ready() -> void:
 	build_suspects()
 	build_clues()
 	$VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
+	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
+	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
+	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
 
 func build_clues() -> void:
 	for c in case_data["clues"]:
@@ -55,6 +59,7 @@ func build_suspects() -> void:
 func pick_suspect(id:String, line:String, who: String) -> void:
 	picked_suspect = id
 	picked_name = who
+	picked_line = line
 	$VBox/Result.text = ""
 	reactions = {}
 	for s in case_data["suspects"]:
@@ -84,3 +89,25 @@ func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
 		return
 	$Dialogue.say(picked_name, reactions.get(clue_id, "They have nothing to say about that"))
+
+func _on_talk() -> void:
+	if picked_name == "":
+		return
+	$Dialogue.say(picked_name, picked_line)
+
+func _on_ask() -> void:
+	if picked_name == "":
+		return
+	$Dialogue.say(picked_name, "Ask me what you like. I already told you everything that I know.")
+
+func _on_present() -> void:
+	if picked_name == "":
+		return
+	var shown := ""
+	for cb in $VBox/Cluelist.get_children():
+		if cb.button_pressed:
+			shown = cb.get_meta("clue_id")
+	if shown == "":
+		$Dialogue.say(picked_name, "You are not holding anything.")
+		return
+	$Dialogue.say(picked_name, reactions.get(shown, "They have nothing to say about that."))
