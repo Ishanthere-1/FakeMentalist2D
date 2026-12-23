@@ -38,6 +38,7 @@ func _ready() -> void:
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
+	$CaseFileButton.pressed.connect(_on_case_file)
 
 
 func build_clues() -> void:
@@ -92,7 +93,7 @@ func _on_accuse_button_pressed() -> void:
 		if not presented.has(need):
 			$SidePanel/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
-	$SidePanel/VBox/Result.text = "Case closed. You got them, and you proved it."
+	end_game("CASE CLOSED\n" + picked_name + " was the Culprit.")
 
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
@@ -131,3 +132,13 @@ func set_face(who: String, mood: String) -> void:
 	var path := "res://" + who + "-" + mood + ".png"
 	if ResourceLoader.exists(path):
 		rect.texture = load(path)
+
+func _on_case_file() -> void:
+	$SidePanel.visible = not $SidePanel.visible
+
+func end_game(text: String) -> void:
+	$EndScreen.visible = true
+	$EndScreen.modulate.a = 0.0
+	$EndScreen/EndLabel.text = text
+	var tw := create_tween()
+	tw.tween_property($EndScreen, "modulate:a", 1.0, 0.8)
