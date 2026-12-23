@@ -7,6 +7,8 @@ var picked_line = ""
 const INK := Color("#1C1A17")
 const RED := Color("ff2519ff")
 var reactions := {}
+var picked_sprite := ""
+var faces := {}
 
 func _ready() -> void:
 	var file := FileAccess.open("res://cases/case_02.json", FileAccess.READ)
@@ -37,6 +39,7 @@ func _ready() -> void:
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
 
+
 func build_clues() -> void:
 	for c in case_data["clues"]:
 		var cb := CheckBox.new()
@@ -66,7 +69,12 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 	for s in case_data["suspects"]:
 		if s["id"] == id:
 			reactions = s.get("reactions", {})
+			faces = s.get("faces", {})
+			picked_sprite = s.get("sprite", "")
 	$Dialogue.say(who, line)
+	for c in $Cast.get_children():
+		var on := str(c.name) == "Char" + picked_sprite
+		c.modulate.a = 1.0 if on else 0.45
 
 func _on_accuse_button_pressed() -> void:
 	if picked_suspect == "":
@@ -90,6 +98,7 @@ func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
 		return
 	$Dialogue.say(picked_name, reactions.get(clue_id, "They have nothing to say about that"))
+	set_face(picked_sprite, faces.get(clue_id, "broadsmile"))
 
 func _on_talk() -> void:
 	if picked_name == "":
@@ -111,4 +120,14 @@ func _on_present() -> void:
 	if shown == "":
 		$Dialogue.say(picked_name, "You are not holding anything.")
 		return
+		set_face(picked_sprite, faces.get(shown, "broadsmile"))
 	$Dialogue.say(picked_name, reactions.get(shown, "They have nothing to say about that."))
+	
+
+func set_face(who: String, mood: String) -> void:
+	var rect := $Cast.get_node_or_null("Char" + who)
+	if rect == null:
+		return
+	var path := "res://" + who + "-" + mood + ".png"
+	if ResourceLoader.exists(path):
+		rect.texture = load(path)

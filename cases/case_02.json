@@ -7,19 +7,25 @@
 		"name": "Aarav",
 		"role": "Porter",
 		"statement": "I was loading goods on platform two the whole time.",
-		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the first class coaches."}},
+		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the first class coaches."},
+		"sprite": "A",
+		"faces": {"c1": "unhappy"}},
 		{
 		"id": "s2",
 		"name": "Meera", 
 		"role": "Tea Stall",
 		"statement": "I shut the stall at half ten and went home.",
-		"reactions": {"c3": "Those glasses are not mine.", "c4": "Anyone could have dropped a key in that drain."} },
+		"reactions": {"c3": "Those glasses are not mine.", "c4": "Anyone could have dropped a key in that drain."},
+		"sprite": "Dasha",
+		"faces": {"c3": "unhappy"}},
 		{
 		"id": "s3",
 		"name": "Inspector Rathore",
 		"role": "Passenger",
 		"statement": "I waited in the first class room and never met him.",
-		"reactions": {"c2": "My ticket? I still have it.", "c5": "Big boots, not mine."}
+		"reactions": {"c2": "My ticket? I still have it.", "c5": "Big boots, not mine."},
+		"sprite": "B",
+		"faces": {"c2": "unhappy"}
 		}
 	 ],
 	"clues": [

@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bb2o1lbcdfhsk" path="res://download (3).jpg" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://wlrhppxmvprh" path="res://Dasha-dutysmile.png" id="4_272bh"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_irnus"]
+
 [node name="main" type="Control" unique_id=1135690801]
 layout_mode = 3
 anchors_preset = 15
@@ -61,6 +63,7 @@ stretch_mode = 6
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_irnus")
 
 [node name="VBox" type="VBoxContainer" parent="SidePanel" unique_id=32198151]
 layout_mode = 2
