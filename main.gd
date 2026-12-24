@@ -13,6 +13,7 @@ var gives = []
 const FONT_BODY = "res://SpecialElite-Regular.ttf"
 const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
 var started_at := 0
+var board: Control
 
 func _ready() -> void:
 	started_at = Time.get_ticks_msec()
@@ -269,3 +270,92 @@ func save_progress(data: Dictionary) -> void:
 		return 
 	f.store_string(JSON.stringify(data))
 	f.close()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_B:
+		toggle_board()
+
+func toggle_board() -> void:
+	if board == null:
+		build_board()
+	board.visible = not board.visible
+	if board.visible:
+		fill_board()
+
+func build_board() -> void:
+	board = Control.new()
+	board.name = "EvidenceBoard"
+	add_child(board)
+	_rect(board, 0,0,1,1,0,0,0,0)
+	var dim := ColorRect.new()
+	dim.color = Color(0,0,0,0.85)
+	board.add_child(dim)
+	_rect(dim, 0,0,1,1,0,0,0,0)
+	var head:= Label.new()
+	head.text = "EVIDENCE BOARD"
+	head.add_theme_font_override("font", load(FONT_HEAD))
+	head.add_theme_font_size_override("font_size", 40)
+	head.add_theme_color_override("font_color", Color("#E8E0CE"))
+	board.add_child(head)
+	_rect(head, 0,0,1,0,40,24,-40,90)
+	var grid:= GridContainer.new()
+	grid.name = "Grid"
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 16)
+	board.add_child(grid)
+	_rect(grid,0,0,1,1,40,100,-40,-140)
+	var detail:= Label.new()
+	detail.name = "Detail"
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.add_theme_font_override("font", load(FONT_BODY))
+	detail.add_theme_color_override("font_color", Color("#E8E0CE"))
+	board.add_child(detail)
+	_rect(detail, 0,1,1,1,40,-130,-40,-40)
+	var close:= Button.new()
+	close.text = "Close"
+	close.pressed.connect(toggle_board)
+	board.add_child(close)
+	_rect(close,1,0,1,0,-140, 24, -40, 76)
+
+func fill_board() -> void:
+	var grid := board.get_node("Grid") as GridContainer
+	for c in grid.get_children():
+		grid.remove_child(c)
+		c.queue_free()
+	(board.get_node("Detail") as Label).text = ""
+	var list := find_child("Cluelist", true, false)
+	if list == null:
+		list = find_child("Cluelist ", true, false)
+	if list == null:
+		return
+	for cb in list.get_children():
+		var id: String = cb.get_meta("clue_id", "")
+		var b := Button.new()
+		b.text = clue_name(id)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(280, 90)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color("#E8E0CE")
+		sb.border_color = Color("#1C1A17")
+		sb.set_border_width_all(2)
+		b.add_theme_stylebox_override("normal", sb)
+		b.add_theme_stylebox_override("hover", sb)
+		b.add_theme_stylebox_override("pressed", sb)
+		b.add_theme_color_override("font_color", Color("#1C1A17"))
+		b.add_theme_color_override("font_hover_color", Color("ff2519ff"))
+		b.pressed.connect(_show_clue.bind(id))
+		grid.add_child(b)
+	if grid.get_child_count() == 0:
+		(board.get_node("Detail") as Label).text = "Nothing pinned up yet. Talk to the suspects and find something to pin."
+
+
+func _show_clue(id: String) -> void:
+	Global.click()
+	(board.get_node("Detail") as Label).text = clue_name(id) + "\n\n" + clue_detail(id)
+
+func clue_name(id: String) -> String:
+	for c in case_data["clues"]:
+		if c["id"] == id:
+			return c["name"]
+	return id
