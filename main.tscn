@@ -66,13 +66,12 @@ stretch_mode = 6
 
 [node name="Cast" type="HBoxContainer" parent="." unique_id=40175957]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 300.0
-offset_top = 20.0
-offset_right = -2.0
-offset_bottom = -278.0
+offset_left = 420.0
+offset_top = 71.0
+offset_bottom = -260.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -146,9 +145,9 @@ horizontal_alignment = 1
 
 [node name="SidePanel" type="PanelContainer" parent="." unique_id=1887285878]
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = -1
 anchor_bottom = 1.0
-offset_right = 300.0
+offset_right = 420.0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_irnus")
 
@@ -163,7 +162,6 @@ script = ExtResource("5_kek77")
 
 [node name="PanelScroll" type="ScrollContainer" parent="SidePanel" unique_id=2128901544]
 layout_mode = 2
-vertical_scroll_mode = 5
 
 [node name="VBox" type="VBoxContainer" parent="SidePanel/PanelScroll" unique_id=32198151]
 layout_mode = 2
@@ -198,7 +196,11 @@ layout_mode = 2
 
 [node name="Dialogue" parent="." unique_id=1126457674 instance=ExtResource("2_0xm2m")]
 layout_mode = 1
-offset_left = 300.0
+anchors_preset = -1
+anchor_top = 1.0
+offset_left = 420.0
+offset_top = -180.0
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="CaseFileButton" type="Button" parent="." unique_id=1111963579]

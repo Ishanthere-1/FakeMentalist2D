@@ -12,8 +12,10 @@ var faces := {}
 var gives = []
 const FONT_BODY = "res://SpecialElite-Regular.ttf"
 const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
+var started_at := 0
 
 func _ready() -> void:
+	started_at = Time.get_ticks_msec()
 	var file := FileAccess.open(Global.case_file, FileAccess.READ)
 	if file == null:
 		$SidePanel/PanelScroll/VBox/Result.text = "Could not open the case file."
@@ -53,6 +55,7 @@ func _ready() -> void:
 	$SidePanel/PanelScroll/VBox/Title.add_theme_font_size_override("font_size", 34)
 	$Dialogue/PanelContainer/VBoxContainer/NamePlate.add_theme_font_override("font", load(FONT_HEAD))
 	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
+	_layout.call_deferred()
 
 func build_clues() -> void:
 	pass
@@ -72,6 +75,7 @@ func add_clue(clue_id: String) -> void:
 			box.text = c["name"] + ":" + c["detail"]
 			box.autowrap_mode= TextServer.AUTOWRAP_WORD_SMART
 			box.set_meta("clue_id", clue_id)
+			box.custom_minimum_size = Vector2(360,0)
 			box.toggled.connect(show_reaction.bind(clue_id))
 			$SidePanel/PanelScroll/VBox/Cluelist .add_child(box)
 
@@ -124,7 +128,8 @@ func _on_accuse_button_pressed() -> void:
 		if not presented.has(need):
 			$SidePanel/PanelScroll/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
-	end_game("CASE CLOSED\n" + picked_name + " was the Culprit.")
+	var mins:= int((Time.get_ticks_msec() - started_at)/ 60000.0)
+	end_game("CASE CLOSED\n" + picked_name + " was the Culprit.\n\nSolved in " + str(mins) + "min")
 
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
@@ -198,3 +203,42 @@ func clue_detail(clue_id: String) -> String:
 		if c["id"] == clue_id:
 			return c["detail"]
 	return ""
+
+func _layout() -> void:
+	var side:= find_child("SidePanel", true, false) as Control
+	var cast:= find_child("Cast", true, false) as Control
+	var dlg:= find_child("Dialogue", true, false) as Control
+	if side:
+		_rect(side, 0,0,0,1,0,0,420,0)
+	if cast:
+		_rect(cast, 0, 0, 1, 1, 420, 0, 0, -240)
+		for c in cast.get_children():
+			var t:= c as TextureRect
+			if t:
+				t.custom_minimum_size = Vector2(0,340)
+				t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				t.size_flags_vertical = Control.SIZE_SHRINK_END
+	if cast:
+		for n in find_children("*", "TextureRect", true, false):
+			var bg:= n as TextureRect
+			if cast.is_ancestor_of(bg):
+				continue
+				_rect(bg, 0, 0, 1, 1, 420, 0, 0, 0)
+	if dlg:
+		_rect(dlg, 0,1,1,1,420,-180,0,0)
+	if side:
+		var sc:= side.find_child("ScrollContainer", true, false) as ScrollContainer
+		if sc:
+			sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+func _rect(c: Control, al: float, at: float, ar: float, ab: float, l: float, t: float, r: float, b: float) -> void:
+	c.anchor_left = al
+	c.anchor_top = at
+	c.anchor_right = ar
+	c.anchor_bottom = ab
+	c.offset_left = l
+	c.offset_top = t
+	c.offset_right = r
+	c.offset_bottom = b
