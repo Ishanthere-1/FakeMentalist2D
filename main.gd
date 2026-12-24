@@ -49,7 +49,6 @@ func _ready() -> void:
 	$Dialogue/PanelContainer/VBoxContainer/NamePlate.add_theme_font_override("font", load(FONT_HEAD))
 	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
 
-
 func build_clues() -> void:
 	pass
 
@@ -94,9 +93,13 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 			faces = s.get("faces", {})
 			picked_sprite = s.get("sprite", "")
 			gives = s.get("gives", [])
+	for c in $Cast.get_children():
+		var tag:= c.get_node_or_null("Mood") as Label
+		if tag != null:
+			tag.text = ""
 	$Dialogue.say(who, line)
 	for c in $Cast.get_children():
-		var on := str(c.name) == "Char" + picked_sprite
+		var on:= str(c.name) == "Char" + picked_sprite
 		c.modulate.a = 1.0 if on else 0.45
 
 func _on_accuse_button_pressed() -> void:
@@ -120,9 +123,10 @@ func _on_accuse_button_pressed() -> void:
 
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
+		set_face(picked_sprite, "")
 		return
 	$Dialogue.say(picked_name, reactions.get(clue_id, "They have nothing to say about that"))
-	set_face(picked_sprite, faces.get(clue_id, "broadsmile"))
+	set_face(picked_sprite, faces.get(clue_id, "unhappy"))
 
 func _on_talk() -> void:
 	Global.click() 
@@ -146,23 +150,26 @@ func _on_present() -> void:
 	if picked_name == "":
 		return
 	var shown := ""
-	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
+	for cb in $SidePanel/VBox/ClueScroll/Cluelist.get_children():
 		if cb.button_pressed:
 			shown = cb.get_meta("clue_id")
 	if shown == "":
 		$Dialogue.say(picked_name, "You are not holding anything.")
 		return
-		set_face(picked_sprite, faces.get(shown, "broadsmile"))
 	$Dialogue.say(picked_name, reactions.get(shown, "They have nothing to say about that."))
-	
+	set_face(picked_sprite, faces.get(shown, "unhappy"))
 
 func set_face(who: String, mood: String) -> void:
 	var rect := $Cast.get_node_or_null("Char" + who)
 	if rect == null:
 		return
-	var path := "res://" + who + "-" + mood + ".png"
-	if ResourceLoader.exists(path):
-		rect.texture = load(path)
+	var tag:= rect.get_node_or_null("Mood") as Label
+	if tag == null:
+		return
+	if mood == "" or mood == "dutysmile" or mood == "broadsmile":
+		tag.text = ""
+	else:
+		tag.text = mood.to_upper()
 
 func _on_case_file() -> void:
 	$SidePanel.visible = not $SidePanel.visible

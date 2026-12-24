@@ -9,8 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://bb2o1lbcdfhsk" path="res://download (3).jpg" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://wlrhppxmvprh" path="res://Dasha-dutysmile.png" id="4_272bh"]
 [ext_resource type="Script" uid="uid://csi1o80okyhfm" path="res://note_book_lines.gd" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://dy2btsjwjj7w1" path="res://C-dutysmile.png" id="9_4c57u"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_irnus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.45081317, 0.02529895, 0.05184459, 1)
 
 [node name="main" type="Control" unique_id=1135690801]
 layout_mode = 3
@@ -120,8 +124,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 300.0
+offset_top = 20.0
 offset_right = -2.0
-offset_bottom = -208.0
+offset_bottom = -278.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -132,6 +137,16 @@ texture = ExtResource("2_lquwl")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Mood" type="Label" parent="Cast/CharA" unique_id=2126958134]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+horizontal_alignment = 1
+
 [node name="CharB" type="TextureRect" parent="Cast" unique_id=1033405909]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -139,12 +154,49 @@ texture = ExtResource("3_7mycd")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Mood" type="Label" parent="Cast/CharB" unique_id=398889204]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+horizontal_alignment = 1
+
 [node name="CharDasha" type="TextureRect" parent="Cast" unique_id=516690921]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("4_272bh")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="Mood" type="Label" parent="Cast/CharDasha" unique_id=1805879323]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+horizontal_alignment = 1
+
+[node name="CharC" type="TextureRect" parent="Cast" unique_id=1784050368]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("9_4c57u")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Mood" type="Label" parent="Cast/CharC" unique_id=231481302]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+horizontal_alignment = 1
 
 [node name="Dialogue" parent="." unique_id=1126457674 instance=ExtResource("2_0xm2m")]
 layout_mode = 1
