@@ -100,6 +100,7 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 		c.modulate.a = 1.0 if on else 0.45
 
 func _on_accuse_button_pressed() -> void:
+	Global.click() 
 	if picked_suspect == "":
 		$SidePanel/VBox/Result.text = "Pick a suspect first."
 		return
@@ -124,11 +125,13 @@ func show_reaction(on: bool, clue_id: String) -> void:
 	set_face(picked_sprite, faces.get(clue_id, "broadsmile"))
 
 func _on_talk() -> void:
+	Global.click() 
 	if picked_name == "":
 		return
 	$Dialogue.say(picked_name, picked_line)
 
 func _on_ask() -> void:
+	Global.click() 
 	if picked_name == "":
 		return
 	for cid in gives:
@@ -139,6 +142,7 @@ func _on_ask() -> void:
 	$Dialogue.say(picked_name, "Ask me what you like. I already told you everything that I know.")
 
 func _on_present() -> void:
+	Global.click() 
 	if picked_name == "":
 		return
 	var shown := ""

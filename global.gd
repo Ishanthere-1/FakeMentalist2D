@@ -2,9 +2,17 @@ extends Node
 
 var case_file := "res://cases/case_02.json"
 var solved = []
+var click_player: AudioStreamPlayer2D 
  
 func _ready() -> void:
 	load_save()
+	click_player = AudioStreamPlayer2D.new()
+	click_player.stream = load("res://emilianodleon-select-button-ui-395763.mp3")
+	click_player.volume_db = -8
+	add_child(click_player)
+
+func click() -> void:
+	click_player.play()
 
 func load_save() -> void:
 	var f:= FileAccess.open("user://save.json", FileAccess.READ)

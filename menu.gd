@@ -17,10 +17,12 @@ func _ready() -> void:
 	$MenuBox/QuitButton.pressed.connect(_on_quit)
 
 func _on_case(path: String) -> void:
+	Global.click()
 	Global.case_file = path
 	get_tree().change_scene_to_file("res://main.tscn")
 
 func _on_quit() -> void:
+	Global.click() 
 	get_tree().quit()
 
 func _case_label(path: String) -> String:

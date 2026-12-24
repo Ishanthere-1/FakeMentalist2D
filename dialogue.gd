@@ -5,6 +5,7 @@ var skip := false
 var voice := {"Aaraav": 1.7, "Meera": 1.5, "Inspector Rathore": 1.2}
 
 func say(speaker: String, line: String) -> void:
+	$TypingSound.volume_db = -12
 	$PanelContainer/VBoxContainer/HBoxContainer.visible = true
 	$PanelContainer/VBoxContainer/NamePlate.text = speaker
 	var t: RichTextLabel = $PanelContainer/VBoxContainer/DialogueText
