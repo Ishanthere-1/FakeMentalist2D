@@ -9,6 +9,7 @@ const RED := Color("ff2519ff")
 var reactions := {}
 var picked_sprite := ""
 var faces := {}
+var gives = []
 
 func _ready() -> void:
 	var file := FileAccess.open("res://cases/case_02.json", FileAccess.READ)
@@ -84,6 +85,7 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 			reactions = s.get("reactions", {})
 			faces = s.get("faces", {})
 			picked_sprite = s.get("sprite", "")
+			gives = s.get("gives", [])
 	$Dialogue.say(who, line)
 	for c in $Cast.get_children():
 		var on := str(c.name) == "Char" + picked_sprite
@@ -121,10 +123,10 @@ func _on_talk() -> void:
 func _on_ask() -> void:
 	if picked_name == "":
 		return
-	for c in case_data["clues"]:
-		if not has_clue(c["id"]):
-			add_clue(c["id"])
-			$Dialogue.say(picked_name, "Fine." + c["detail"])
+	for cid in gives:
+		if not has_clue(cid):
+			add_clue(cid)
+			$Dialogue.say(picked_name, "Fine." + clue_detail(cid))
 			return
 	$Dialogue.say(picked_name, "Ask me what you like. I already told you everything that I know.")
 
@@ -165,3 +167,9 @@ func end_game(text: String) -> void:
 func _on_end_click(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		get_tree().reload_current_scene()
+
+func clue_detail(clue_id: String) -> String:
+	for c in case_data["clues"]:
+		if c["id"] == clue_id:
+			return c["detail"]
+	return ""
