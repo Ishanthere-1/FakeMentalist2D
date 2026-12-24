@@ -1,0 +1,169 @@
+{
+  "id": "case_03",
+  "title": "The Man Who Knew Too Much",
+  "difficulty": "Hard",
+  "genre": "Psychological Thriller",
+  "location": "Blackwood Estate",
+  "victim": {
+	"name": "Dr. Adrian Wells",
+	"age": 52,
+	"occupation": "Criminal Psychologist",
+	"cause": "Unexplained death",
+	"discovery": "Found inside his locked study"
+  },
+  "brief": "At 10:30 PM, renowned criminal psychologist Dr. Adrian Wells is discovered dead inside his private study. Earlier that evening, he invited four people to Blackwood Estate. Each received an anonymous envelope containing a photograph from their past. Before dinner, Wells announced that one person in the room had committed a crime years ago. He promised to reveal their identity at midnight. He never got the chance. Four suspects, six hours of conflicting stories, and one person who knows much more than they admit.",
+  "environment": {
+	"weather": "Heavy rainfall",
+	"power_outage": true,
+	"outage_duration": "9 minutes",
+	"security_cameras": "Partially disabled",
+	"doors": "Main entrance electronically locked",
+	"study_access": "Restricted",
+	"special_objects": [
+	  "Broken wristwatch",
+	  "Blue research folder",
+	  "Half-burnt photograph",
+	  "Unsent letter",
+      "Second cup of coffee"
+	]
+  },
+  "timeline": [
+	{"time": "7:00 PM", "event": "All four suspects arrive."},
+	{"time": "8:15 PM", "event": "Dr. Wells announces his midnight revelation."},
+	{"time": "8:40 PM", "event": "An argument is overheard near the library."},
+	{"time": "9:05 PM", "event": "Security cameras stop recording."},
+	{"time": "9:14 PM", "event": "Power is restored."},
+	{"time": "9:30 PM", "event": "A glass breaks near the study."},
+	{"time": "10:30 PM", "event": "The body is discovered."}
+  ],
+  "suspects": [
+	{
+	  "id": "s1",
+	  "name": "Eleanor Voss",
+	  "role": "Personal Assistant",
+	  "age": 34,
+	  "personality": "Controlled, observant, defensive",
+	  "motive": "Dr. Wells discovered that she had been secretly selling confidential research.",
+	  "statement": "I was in the kitchen during the power outage. I heard something fall, but I assumed it was a glass.",
+	  "secret": "She had access to the study's electronic security system.",
+	  "alibi": "Claims to have been in the kitchen from 8:55 PM to 9:20 PM.",
+	  "contradictions": [
+		"Claims she never entered the study, but her fingerprints are on a document inside.",
+        "Says she heard a glass break at 9:30 PM, but initially places herself outside the kitchen."
+	  ],
+	  "reactions": {
+		"c1": "That diary was private. You shouldn't be reading it.",
+		"c4": "I had access to the security system, not the authority to change it."
+	  },
+	  "sprite": "A",
+	  "faces": {"c1": "unhappy", "c4": "nervous"},
+	  "gives": ["c1", "c4"]
+	},
+	{
+	  "id": "s2",
+	  "name": "Marcus Reed",
+	  "role": "Former Student",
+	  "age": 29,
+	  "personality": "Arrogant, impulsive, confrontational",
+	  "motive": "Wells destroyed his academic career after accusing him of research fraud.",
+	  "statement": "I was outside on the terrace. Yes, we argued, but I left the study corridor before 9 PM.",
+	  "secret": "He secretly returned to the estate after initially leaving.",
+	  "alibi": "Claims to have been outside from 8:45 PM to 9:30 PM.",
+	  "contradictions": [
+		"His shoes were dry despite claiming to have been outside during heavy rainfall.",
+        "A witness heard his voice near the study after 9 PM."
+	  ],
+	  "reactions": {
+		"c2": "You think an argument makes me a murderer?",
+		"c5": "I didn't know that photograph existed."
+	  },
+	  "sprite": "B",
+	  "faces": {"c2": "angry", "c5": "surprised"},
+	  "gives": ["c2", "c5"]
+	},
+	{
+	  "id": "s3",
+	  "name": "Dasha Morgan",
+	  "role": "Research Partner",
+	  "age": 38,
+	  "personality": "Intelligent, composed, calculating",
+	  "motive": "Wells had discovered that she falsified years of psychological research.",
+	  "statement": "I was in the library reading. I barely spoke to Adrian that evening. Whatever happened, I had nothing to do with it.",
+	  "secret": "She had secretly obtained a duplicate key to the study.",
+	  "alibi": "Claims to have remained in the library from 8:30 PM to 10 PM.",
+	  "contradictions": [
+		"A library book was found with fresh fingerprints that do not match her explanation.",
+        "She knows about a blue folder that nobody mentioned during the initial interview."
+	  ],
+	  "reactions": {
+		"c3": "Why are you so interested in that particular folder?",
+		"c6": "A duplicate key? That is an absurd accusation."
+	  },
+	  "sprite": "Dasha",
+	  "faces": {"c3": "unhappy", "c6": "nervous"},
+	  "gives": ["c3", "c6"]
+	},
+	{
+	  "id": "s4",
+	  "name": "Jonathan Wells",
+	  "role": "Victim's Younger Brother",
+	  "age": 46,
+	  "personality": "Emotional, unpredictable, secretive",
+	  "motive": "A financial dispute over their family's inheritance.",
+	  "statement": "I was in the guest bedroom. Adrian and I had disagreements, but he was still my brother.",
+	  "secret": "He had been receiving anonymous letters threatening to expose a family secret.",
+	  "alibi": "Claims to have been asleep from 9 PM onward.",
+	  "contradictions": [
+		"His phone registered activity at 9:18 PM.",
+        "He initially denies receiving any letters, but one is found in his luggage."
+	  ],
+	  "reactions": {
+		"c7": "Those letters have nothing to do with Adrian.",
+		"c8": "I never said I was asleep at exactly nine."
+	  },
+	  "sprite": "C",
+	  "faces": {"c7": "sad", "c8": "angry"},
+	  "gives": ["c7", "c8"]
+	}
+  ],
+  "clues": [
+	{"id": "c1", "name": "The Altered Appointment Diary", "detail": "A meeting between Dasha and Wells was deliberately removed from the appointment diary. Eleanor knew about the meeting but concealed it."},
+	{"id": "c2", "name": "The Dry Shoes", "detail": "Marcus claims to have spent the evening outside in heavy rain. His shoes are completely dry. His story is unreliable."},
+	{"id": "c3", "name": "The Blue Folder", "detail": "The folder contains proof that Dasha manipulated research data. Wells had written her name on its final page."},
+	{"id": "c4", "name": "Security System Logs", "detail": "The camera system was manually disabled using an administrator account. Eleanor had access, but the logs show an unusual second login."},
+	{"id": "c5", "name": "The Burnt Photograph", "detail": "A photograph shows Marcus and Wells together at an academic conference years earlier. Someone attempted to destroy it."},
+	{"id": "c6", "name": "The Duplicate Key", "detail": "A duplicate study key is discovered in a locked drawer in the library. Dasha denies knowing about it."},
+	{"id": "c7", "name": "The Anonymous Letters", "detail": "Jonathan received letters suggesting that his inheritance was based on forged documents. The letters were sent using a private estate mailbox."},
+	{"id": "c8", "name": "The Phone Activity", "detail": "Jonathan's phone was active during the period he claimed to be asleep. However, the activity alone cannot establish where he was."}
+  ],
+  "psychological_analysis": {
+	"enabled": true,
+	"mechanics": [
+	  "Contradiction detection",
+	  "Unexpected emotional reactions",
+	  "Selective questioning",
+	  "Behavioural inconsistencies",
+      "Bluff detection"
+	],
+	"warning": "Facial expressions and nervous behaviour are not proof of guilt. Players must establish conclusions using corroborated evidence."
+  },
+  "interrogation": {
+	"questions": [
+	  "Where were you during the power outage?",
+	  "When did you last speak to the victim?",
+	  "Why did you lie about your whereabouts?",
+	  "What do you know about the blue folder?",
+      "Who benefits from the victim's death?"
+	],
+	"special_questions": [
+	  "What would happen if the security logs were recovered?",
+	  "Why did you recognise the photograph?",
+      "Who else had access to the study?"
+	]
+  },
+  "solution": {
+	"culprit": "s3",
+	"required_clues": ["c1", "c3", "c6"],
+	"explanation": "Dasha had a motive to prevent Wells from exposing her research fraud. The altered appointment diary establishes their secret meeting. The blue folder establishes the motive. The duplicate key connects her to the restricted study. The other suspects concealed unrelated secrets, making them credible red herrings."
+  }
+}

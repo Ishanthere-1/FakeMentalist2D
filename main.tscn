@@ -11,10 +11,10 @@
 [ext_resource type="Script" uid="uid://csi1o80okyhfm" path="res://note_book_lines.gd" id="5_kek77"]
 [ext_resource type="Texture2D" uid="uid://dy2btsjwjj7w1" path="res://C-dutysmile.png" id="9_4c57u"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_irnus"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
 bg_color = Color(0.45081317, 0.02529895, 0.05184459, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_irnus"]
 
 [node name="main" type="Control" unique_id=1135690801]
 layout_mode = 3
@@ -63,60 +63,6 @@ offset_bottom = 644.0
 texture = ExtResource("4_5vw27")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="SidePanel" type="PanelContainer" parent="." unique_id=1887285878]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -856.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_irnus")
-
-[node name="Paper" type="ColorRect" parent="SidePanel" unique_id=1599309056]
-layout_mode = 2
-color = Color(0.9372549, 0.8901961, 0.78431374, 1)
-
-[node name="NoteBookLines" type="Control" parent="SidePanel" unique_id=913206497]
-layout_mode = 2
-mouse_filter = 2
-script = ExtResource("5_kek77")
-
-[node name="VBox" type="VBoxContainer" parent="SidePanel" unique_id=32198151]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="SidePanel/VBox" unique_id=659977883]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-
-[node name="Brief" type="Label" parent="SidePanel/VBox" unique_id=524842524]
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="SuspectList" type="VBoxContainer" parent="SidePanel/VBox" unique_id=1603734783]
-layout_mode = 2
-
-[node name="Statement" type="Label" parent="SidePanel/VBox" unique_id=1231783794]
-layout_mode = 2
-
-[node name="ClueScroll" type="ScrollContainer" parent="SidePanel/VBox" unique_id=982758939]
-custom_minimum_size = Vector2(0, 220)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Cluelist" type="VBoxContainer" parent="SidePanel/VBox/ClueScroll" unique_id=311829814]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="AccuseButton" type="Button" parent="SidePanel/VBox" unique_id=1938192161]
-layout_mode = 2
-text = "Accuse
-"
-
-[node name="Result" type="Label" parent="SidePanel/VBox" unique_id=1868850037]
-layout_mode = 2
 
 [node name="Cast" type="HBoxContainer" parent="." unique_id=40175957]
 layout_mode = 1
@@ -197,6 +143,58 @@ offset_bottom = 3.0
 grow_horizontal = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
 horizontal_alignment = 1
+
+[node name="SidePanel" type="PanelContainer" parent="." unique_id=1887285878]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 300.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_irnus")
+
+[node name="Paper" type="ColorRect" parent="SidePanel" unique_id=1599309056]
+layout_mode = 2
+color = Color(0.9372549, 0.8901961, 0.78431374, 1)
+
+[node name="NoteBookLines" type="Control" parent="SidePanel" unique_id=913206497]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5_kek77")
+
+[node name="PanelScroll" type="ScrollContainer" parent="SidePanel" unique_id=2128901544]
+layout_mode = 2
+vertical_scroll_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="SidePanel/PanelScroll" unique_id=32198151]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="SidePanel/PanelScroll/VBox" unique_id=659977883]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Brief" type="Label" parent="SidePanel/PanelScroll/VBox" unique_id=524842524]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SuspectList" type="VBoxContainer" parent="SidePanel/PanelScroll/VBox" unique_id=1603734783]
+layout_mode = 2
+
+[node name="Statement" type="Label" parent="SidePanel/PanelScroll/VBox" unique_id=1231783794]
+layout_mode = 2
+
+[node name="Cluelist" type="VBoxContainer" parent="SidePanel/PanelScroll/VBox" unique_id=311829814]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AccuseButton" type="Button" parent="SidePanel/PanelScroll/VBox" unique_id=1938192161]
+layout_mode = 2
+text = "Accuse
+"
+
+[node name="Result" type="Label" parent="SidePanel/PanelScroll/VBox" unique_id=1868850037]
+layout_mode = 2
 
 [node name="Dialogue" parent="." unique_id=1126457674 instance=ExtResource("2_0xm2m")]
 layout_mode = 1

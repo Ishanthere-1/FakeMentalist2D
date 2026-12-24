@@ -15,6 +15,8 @@ func _ready() -> void:
 	$MenuBox/CaseOne.pressed.connect(_on_case.bind("res://cases/case_01.json"))
 	$MenuBox/CaseTwo.pressed.connect(_on_case.bind("res://cases/case_02.json"))
 	$MenuBox/QuitButton.pressed.connect(_on_quit)
+	$MenuBox/CaseThree.pressed.connect(_on_case.bind("res://cases/case_03.json"))
+	$MenuBox/CaseThree.text = _case_label("res://cases/case_03.json")
 
 func _on_case(path: String) -> void:
 	Global.click()

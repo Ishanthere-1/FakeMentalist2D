@@ -87,6 +87,12 @@ theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
 text = "Case 2"
 
+[node name="CaseThree" type="Button" parent="MenuBox" unique_id=155980596]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+text = "Case 3"
+
 [node name="QuitButton" type="Button" parent="MenuBox" unique_id=445215551]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45

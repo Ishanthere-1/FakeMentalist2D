@@ -16,12 +16,17 @@ const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
 func _ready() -> void:
 	var file := FileAccess.open(Global.case_file, FileAccess.READ)
 	if file == null:
-		$SidePanel/VBox/Result.text = "Could not open the case file."
+		$SidePanel/PanelScroll/VBox/Result.text = "Could not open the case file."
 		return
 	case_data = JSON.parse_string(file.get_as_text())
-	$SidePanel/VBox/Title.text = case_data["title"]
-	$SidePanel/VBox/Title.text = case_data["title"]
-	$SidePanel/VBox/Brief.text = case_data["brief"]
+	$SidePanel/PanelScroll/VBox/Title.text = case_data["title"]
+	$SidePanel/PanelScroll/VBox/Title.text = case_data["title"]
+	$SidePanel/PanelScroll/VBox/Brief.text = case_data["brief"]
+	if case_data.has("timeline"):
+		var tl := ""
+		for e in case_data["timeline"]:
+			tl += e["time"] + " " + e["event"] + "\n"
+		$SidePanel/PanelScroll/VBox/Brief.text = case_data["brief"] + "\n\nTIMELINE\n" + tl
 	var t := Theme.new()
 	t.default_font = load(FONT_BODY)
 	t.default_font_size = 15
@@ -34,18 +39,18 @@ func _ready() -> void:
 		t.set_color("font_hover_color", "CheckBox", RED)
 		t.set_color("font_pressed_color", "CheckBox", RED)
 	theme = t
-	$SidePanel/VBox/Title.add_theme_color_override("font_color", INK)
-	$SidePanel/VBox/Brief.add_theme_color_override("font_color", INK)
-	$SidePanel/VBox/Result.add_theme_color_override("font_color", INK)
+	$SidePanel/PanelScroll/VBox/Title.add_theme_color_override("font_color", INK)
+	$SidePanel/PanelScroll/VBox/Brief.add_theme_color_override("font_color", INK)
+	$SidePanel/PanelScroll/VBox/Result.add_theme_color_override("font_color", INK)
 	build_suspects()
 	build_clues()
-	$SidePanel/VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
+	$SidePanel/PanelScroll/VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
 	$CaseFileButton.pressed.connect(_on_case_file)
-	$SidePanel/VBox/Title.add_theme_font_override("font", load(FONT_HEAD))
-	$SidePanel/VBox/Title.add_theme_font_size_override("font_size", 34)
+	$SidePanel/PanelScroll/VBox/Title.add_theme_font_override("font", load(FONT_HEAD))
+	$SidePanel/PanelScroll/VBox/Title.add_theme_font_size_override("font_size", 34)
 	$Dialogue/PanelContainer/VBoxContainer/NamePlate.add_theme_font_override("font", load(FONT_HEAD))
 	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
 
@@ -53,7 +58,7 @@ func build_clues() -> void:
 	pass
 
 func has_clue(clue_id: String) -> bool:
-	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
+	for cb in $SidePanel/PanelScroll/VBox/Cluelist .get_children():
 		if cb.get_meta("clue_id", "") == clue_id:
 			return true
 	return false
@@ -68,7 +73,7 @@ func add_clue(clue_id: String) -> void:
 			box.autowrap_mode= TextServer.AUTOWRAP_WORD_SMART
 			box.set_meta("clue_id", clue_id)
 			box.toggled.connect(show_reaction.bind(clue_id))
-			$SidePanel/VBox/ClueScroll/Cluelist .add_child(box)
+			$SidePanel/PanelScroll/VBox/Cluelist .add_child(box)
 
 func build_suspects() -> void:
 	var group:= ButtonGroup.new()
@@ -79,13 +84,13 @@ func build_suspects() -> void:
 		b.button_group = group
 		b.tooltip_text = s["statement"]
 		b.pressed.connect(pick_suspect.bind(s["id"], s["statement"], s["name"]))
-		$SidePanel/VBox/SuspectList.add_child(b)
+		$SidePanel/PanelScroll/VBox/SuspectList.add_child(b)
 
 func pick_suspect(id:String, line:String, who: String) -> void:
 	picked_suspect = id
 	picked_name = who
 	picked_line = line
-	$SidePanel/VBox/Result.text = ""
+	$SidePanel/PanelScroll/VBox/Result.text = ""
 	reactions = {}
 	for s in case_data["suspects"]:
 		if s["id"] == id:
@@ -105,19 +110,19 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 func _on_accuse_button_pressed() -> void:
 	Global.click() 
 	if picked_suspect == "":
-		$SidePanel/VBox/Result.text = "Pick a suspect first."
+		$SidePanel/PanelScroll/VBox/Result.text = "Pick a suspect first."
 		return
 	var solution: Dictionary = case_data["solution"]
 	var presented := []
-	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
+	for cb in $SidePanel/PanelScroll/VBox/Cluelist .get_children():
 		if cb.button_pressed:
 			presented.append(cb.get_meta("clue_id"))
 	if picked_suspect != solution["culprit"]:
-		$SidePanel/VBox/Result.text = "Wrong person. That's not who did it."
+		$SidePanel/PanelScroll/VBox/Result.text = "Wrong person. That's not who did it."
 		return
 	for need in solution["required_clues"]:
 		if not presented.has(need):
-			$SidePanel/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
+			$SidePanel/PanelScroll/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
 			return
 	end_game("CASE CLOSED\n" + picked_name + " was the Culprit.")
 
@@ -150,7 +155,7 @@ func _on_present() -> void:
 	if picked_name == "":
 		return
 	var shown := ""
-	for cb in $SidePanel/VBox/ClueScroll/Cluelist.get_children():
+	for cb in $SidePanel/PanelScroll/VBox/Cluelist.get_children():
 		if cb.button_pressed:
 			shown = cb.get_meta("clue_id")
 	if shown == "":
