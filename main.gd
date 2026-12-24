@@ -164,6 +164,7 @@ func _on_case_file() -> void:
 	$SidePanel.visible = not $SidePanel.visible
 
 func end_game(text: String) -> void:
+	Global.mark_solved(case_data["id"])
 	$EndScreen.visible = true
 	$EndScreen.modulate.a = 0.0
 	$EndScreen/EndLabel.text = text
@@ -174,7 +175,7 @@ func end_game(text: String) -> void:
 
 func _on_end_click(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		get_tree().reload_current_scene()
+		get_tree().change_scene_to_file("res://menu.tscn")
 
 func clue_detail(clue_id: String) -> String:
 	for c in case_data["clues"]:
