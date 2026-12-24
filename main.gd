@@ -42,13 +42,25 @@ func _ready() -> void:
 
 
 func build_clues() -> void:
+	pass
+
+func has_clue(clue_id: String) -> bool:
+	for cb in $SidePanel/VBox/Cluelist.get_children():
+		if cb.get_meta("clue_id", "") == clue_id:
+			return true
+	return false
+
+func add_clue(clue_id: String) -> void:
+	if has_clue(clue_id):
+		return
 	for c in case_data["clues"]:
-		var cb := CheckBox.new()
-		cb.text = c["name"] + ":" + c["detail"]
-		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cb.set_meta("clue_id",c["id"])
-		cb.toggled.connect(show_reaction.bind(c["id"]))
-		$SidePanel/VBox/Cluelist.add_child(cb)
+		if c["id"] == clue_id:
+			var box:=CheckBox.new()
+			box.text = c["name"] + ":" + c["detail"]
+			box.autowrap_mode= TextServer.AUTOWRAP_WORD_SMART
+			box.set_meta("clue_id", clue_id)
+			box.toggled.connect(show_reaction.bind(clue_id))
+			$SidePanel/VBox/Cluelist.add_child(box)
 
 func build_suspects() -> void:
 	var group:= ButtonGroup.new()
@@ -109,6 +121,11 @@ func _on_talk() -> void:
 func _on_ask() -> void:
 	if picked_name == "":
 		return
+	for c in case_data["clues"]:
+		if not has_clue(c["id"]):
+			add_clue(c["id"])
+			$Dialogue.say(picked_name, "Fine." + c["detail"])
+			return
 	$Dialogue.say(picked_name, "Ask me what you like. I already told you everything that I know.")
 
 func _on_present() -> void:
