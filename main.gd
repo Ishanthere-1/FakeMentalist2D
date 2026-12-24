@@ -10,6 +10,8 @@ var reactions := {}
 var picked_sprite := ""
 var faces := {}
 var gives = []
+const FONT_BODY = "res://SpecialElite-Regular.ttf"
+const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
 
 func _ready() -> void:
 	var file := FileAccess.open(Global.case_file, FileAccess.READ)
@@ -21,6 +23,8 @@ func _ready() -> void:
 	$SidePanel/VBox/Title.text = case_data["title"]
 	$SidePanel/VBox/Brief.text = case_data["brief"]
 	var t := Theme.new()
+	t.default_font = load(FONT_BODY)
+	t.default_font_size = 15
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		t.set_color(state, "Label", INK)
 		t.set_color(state, "Button", INK)
@@ -40,6 +44,10 @@ func _ready() -> void:
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
 	$CaseFileButton.pressed.connect(_on_case_file)
+	$SidePanel/VBox/Title.add_theme_font_override("font", load(FONT_HEAD))
+	$SidePanel/VBox/Title.add_theme_font_size_override("font_size", 34)
+	$Dialogue/PanelContainer/VBoxContainer/NamePlate.add_theme_font_override("font", load(FONT_HEAD))
+	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
 
 
 func build_clues() -> void:

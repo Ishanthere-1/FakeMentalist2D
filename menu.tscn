@@ -24,6 +24,18 @@ cache/0/80/0/underline_position = 0.0
 cache/0/80/0/underline_thickness = 0.0
 cache/0/80/0/scale = 1.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(1, 0.14509805, 0.09803922, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.05882353, 0.050980393, 0.043137256, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.05882353, 0.050980393, 0.043137256, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(0.05882353, 0.050980393, 0.043137256, 0.6)
+
 [node name="Menu" type="Control" unique_id=1140681253]
 layout_mode = 3
 anchors_preset = 15
@@ -44,11 +56,13 @@ texture = ExtResource("1_lti8b")
 
 [node name="Title" type="Label" parent="." unique_id=1584350511]
 layout_mode = 0
-offset_left = 250.0
-offset_right = 970.0
-offset_bottom = 219.0
+offset_left = 227.0
+offset_top = 91.0
+offset_right = 986.0
+offset_bottom = 199.0
 theme_override_fonts/font = SubResource("FontFile_51fql")
 theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_ycdy4")
 text = "FAKE MENTALIST 2D"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -64,14 +78,17 @@ alignment = 1
 [node name="CaseOne" type="Button" parent="MenuBox" unique_id=664355960]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
 text = "Case 1"
 
 [node name="CaseTwo" type="Button" parent="MenuBox" unique_id=1966567345]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
 text = "Case 2"
 
 [node name="QuitButton" type="Button" parent="MenuBox" unique_id=445215551]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
 text = "QUIT"
