@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c7ewxhaeb55tu" path="res://download (2).jpg" id="3_272bh"]
 [ext_resource type="Texture2D" uid="uid://bb2o1lbcdfhsk" path="res://download (3).jpg" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://wlrhppxmvprh" path="res://Dasha-dutysmile.png" id="4_272bh"]
+[ext_resource type="Script" uid="uid://csi1o80okyhfm" path="res://note_book_lines.gd" id="5_kek77"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_irnus"]
 
@@ -60,10 +61,24 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="SidePanel" type="PanelContainer" parent="." unique_id=1887285878]
-layout_mode = 0
-offset_right = 300.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -856.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_irnus")
+
+[node name="Paper" type="ColorRect" parent="SidePanel" unique_id=1599309056]
+layout_mode = 2
+color = Color(0.9372549, 0.8901961, 0.78431374, 1)
+
+[node name="NoteBookLines" type="Control" parent="SidePanel" unique_id=913206497]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5_kek77")
 
 [node name="VBox" type="VBoxContainer" parent="SidePanel" unique_id=32198151]
 layout_mode = 2
@@ -82,8 +97,14 @@ layout_mode = 2
 [node name="Statement" type="Label" parent="SidePanel/VBox" unique_id=1231783794]
 layout_mode = 2
 
-[node name="Cluelist" type="VBoxContainer" parent="SidePanel/VBox" unique_id=311829814]
+[node name="ClueScroll" type="ScrollContainer" parent="SidePanel/VBox" unique_id=982758939]
+custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Cluelist" type="VBoxContainer" parent="SidePanel/VBox/ClueScroll" unique_id=311829814]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="AccuseButton" type="Button" parent="SidePanel/VBox" unique_id=1938192161]
 layout_mode = 2

@@ -12,7 +12,7 @@ var faces := {}
 var gives = []
 
 func _ready() -> void:
-	var file := FileAccess.open("res://cases/case_02.json", FileAccess.READ)
+	var file := FileAccess.open(Global.case_file, FileAccess.READ)
 	if file == null:
 		$SidePanel/VBox/Result.text = "Could not open the case file."
 		return
@@ -46,7 +46,7 @@ func build_clues() -> void:
 	pass
 
 func has_clue(clue_id: String) -> bool:
-	for cb in $SidePanel/VBox/Cluelist.get_children():
+	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
 		if cb.get_meta("clue_id", "") == clue_id:
 			return true
 	return false
@@ -61,7 +61,7 @@ func add_clue(clue_id: String) -> void:
 			box.autowrap_mode= TextServer.AUTOWRAP_WORD_SMART
 			box.set_meta("clue_id", clue_id)
 			box.toggled.connect(show_reaction.bind(clue_id))
-			$SidePanel/VBox/Cluelist.add_child(box)
+			$SidePanel/VBox/ClueScroll/Cluelist .add_child(box)
 
 func build_suspects() -> void:
 	var group:= ButtonGroup.new()
@@ -97,7 +97,7 @@ func _on_accuse_button_pressed() -> void:
 		return
 	var solution: Dictionary = case_data["solution"]
 	var presented := []
-	for cb in $SidePanel/VBox/Cluelist.get_children():
+	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
 		if cb.button_pressed:
 			presented.append(cb.get_meta("clue_id"))
 	if picked_suspect != solution["culprit"]:
@@ -134,7 +134,7 @@ func _on_present() -> void:
 	if picked_name == "":
 		return
 	var shown := ""
-	for cb in $SidePanel/VBox/Cluelist.get_children():
+	for cb in $SidePanel/VBox/ClueScroll/Cluelist .get_children():
 		if cb.button_pressed:
 			shown = cb.get_meta("clue_id")
 	if shown == "":

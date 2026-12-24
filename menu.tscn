@@ -61,10 +61,15 @@ offset_right = 873.0
 offset_bottom = 561.0
 alignment = 1
 
-[node name="StartButton" type="Button" parent="MenuBox" unique_id=664355960]
+[node name="CaseOne" type="Button" parent="MenuBox" unique_id=664355960]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
-text = "START"
+text = "Case 1"
+
+[node name="CaseTwo" type="Button" parent="MenuBox" unique_id=1966567345]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Case 2"
 
 [node name="QuitButton" type="Button" parent="MenuBox" unique_id=445215551]
 layout_mode = 2
