@@ -186,6 +186,9 @@ func _on_case_file() -> void:
 
 func end_game(text: String) -> void:
 	Global.mark_solved(case_data["id"])
+	var p:=  load_progress()
+	p[case_data["id"]] = true
+	save_progress(p)
 	$EndScreen.visible = true
 	$EndScreen.modulate.a = 0.0
 	$EndScreen/EndLabel.text = text
@@ -196,7 +199,10 @@ func end_game(text: String) -> void:
 
 func _on_end_click(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		get_tree().change_scene_to_file("res://menu.tscn")
+		if Global.next_case():
+			get_tree().change_scene_to_file("res://main.tscn")
+		else:
+			get_tree().change_scene_to_file("res://menu.tscn")
 
 func clue_detail(clue_id: String) -> String:
 	for c in case_data["clues"]:
@@ -242,3 +248,24 @@ func _rect(c: Control, al: float, at: float, ar: float, ab: float, l: float, t: 
 	c.offset_top = t
 	c.offset_right = r
 	c.offset_bottom = b
+
+const SAVE_PATH := "user://progress.json"
+
+func load_progress() -> Dictionary:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return {}
+	var f:= FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if f == null:
+		return{}
+	var d = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(d) != TYPE_DICTIONARY:
+		return{}
+	return d
+
+func save_progress(data: Dictionary) -> void:
+	var f:= FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:
+		return 
+	f.store_string(JSON.stringify(data))
+	f.close()
