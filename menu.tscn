@@ -98,3 +98,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
 text = "QUIT"
+
+[node name="HelpButton" type="Button" parent="MenuBox" unique_id=1413995076]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
+text = "How To Play"
