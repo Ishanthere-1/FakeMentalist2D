@@ -199,16 +199,59 @@ func _on_case_file() -> void:
 
 func end_game(text: String) -> void:
 	Global.mark_solved(case_data["id"])
-	var p:=  load_progress()
-	p[case_data["id"]] = true
-	save_progress(p)
-	$EndScreen.visible = true
-	$EndScreen.modulate.a = 0.0
-	$EndScreen/EndLabel.text = text
-	var tw := create_tween()
-	tw.tween_property($EndScreen, "modulate:a", 1.0, 0.8)
-	if not $EndScreen.gui_input.is_connected(_on_end_click):
-		$EndScreen.gui_input.connect(_on_end_click)
+	build_verdict()
+
+func build_verdict() -> void:
+	var panel:= Control.new()
+	panel.name = "Verdict"
+	add_child(panel)
+	_rect(panel,0,0,1,1,0,0,0,0)
+	var bg:= ColorRect.new()
+	bg.color = Color("#e8e0ce")
+	panel.add_child(bg)
+	_rect(bg,0,0,1,1,0,0,0,0)
+	var head := Label.new()
+	head.text = "CASE CLOSED"
+	head.add_theme_font_override("font", load(FONT_HEAD))
+	head.add_theme_font_size_override("font_size", 52)
+	head.add_theme_color_override("font_color", Color("#1c1a17"))
+	panel.add_child(head)
+	_rect(head,0,0,1,0,60,40,-60,110)
+	var body:= Label.new()
+	body.text = verdict_text()
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_font_override("font", load(FONT_BODY))
+	body.add_theme_font_size_override("font_size", 20)
+	body.add_theme_color_override("font_color", Color("#1c1a17"))
+	panel.add_child(body)
+	_rect(body,0,0,1,1,60,120,-60,-110)
+	var next:= Button.new()
+	next.text = "Next case"
+	next.pressed.connect(go_next)
+	panel.add_child(next)
+	_rect(next,0,1,0,1,60,-90,260,-40)
+
+func go_next() -> void:
+	Global.click()
+	if Global.next_case():
+		get_tree().change_scene_to_file("res://main.tscn")
+	else:
+		get_tree().change_scene_to_file("res://menu.tscn")
+
+func verdict_text() -> String:
+	var solution: Dictionary = case_data["solution"]
+	var who:= ""
+	var role:= ""
+	for s in case_data["suspects"]:
+		if s["id"] == solution["culprit"]:
+			who = s["name"]
+			role = s["role"]
+	var out:= who + "," + role + ", did it.\n\nWHAT PROVES IT"
+	for need in solution["required_clues"]:
+		out += "\n\n" + clue_name(need) + ":" + clue_detail(need)
+	var mins:= int((Time.get_ticks_msec() - started_at)/60000.0) 
+	out += "\n\nSolved in " + str(mins) + " min."
+	return out
 
 func _on_end_click(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
