@@ -18,9 +18,12 @@ Pick a case from the Menu. Click a suspect to hear their story and get clues fro
 9. Overall Paper and typewriter looks.
 
 ## Wanna Run It?
-1. Install Godot 4.7
-2. Clone this repo
-3. Open project.godot in Godot and press Play
+1. Install Godot 4.7.2 from godotengine.org. The normal version, not the .NET one.
+2. Clone the repo, or hit Code > Download ZIP and unzip it.
+3. Open Godot, click Import, pick project.godot inside the folder.
+4. Press Play.
+
+Or play it in the browser: https://ishant-jain.itch.io/fakementalist2d
 
 ## Journey
 Day 1 - Setting up case 1 and the JSON system along with the game base (Suspect list, Clue List, and Accuse)
@@ -28,5 +31,6 @@ Day 2 - Introduced the typewriter effects and interactive features like Ask, Tal
 Day 3 - Worked on background, a room for suspects, scrolling side panel, end screen, and the main menu.
 Day 4 - Made clues come out of asking people, gave each suspect their own clue and mood, memory for solved cases, fonts, UI sound, case 3, evidence board, and fixed some bugs. Added this readme and made the repo live.
 Day 5 - Pushed everything to git, Made the clues searchable in the room, Player instruction page, Case Closed screen with explanation, and web export.
+
 ## What Next? 
 This game is still in progress, more cases are coming. Tie up your belts as you're gonna experience a mystery.
