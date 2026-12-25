@@ -14,6 +14,17 @@ const FONT_BODY = "res://SpecialElite-Regular.ttf"
 const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
 var started_at := 0
 var board: Control
+var spot_layer: Control
+const SPOT_FAINT = 0.22
+const SPOT_HOVER = 0.22
+var debug_spots = true
+var spots:= [
+	{"name": "the wall portraits", "rect": Rect2(0.14,0.24,0.13,0.16)},
+	{"name": "the door", "rect": Rect2(0.51,0.51,0.10,0.20)},
+	{"name": "the sideboard", "rect": Rect2(0.71,0.44,0.12,0.12)},
+	{"name": "the floorboards", "rect": Rect2(0.14,0.73,0.18,0.12)},
+	{"name": "the far corner", "rect": Rect2(0.92,0.67,0.08,0.16)}
+]
 
 func _ready() -> void:
 	started_at = Time.get_ticks_msec()
@@ -57,6 +68,7 @@ func _ready() -> void:
 	$Dialogue/PanelContainer/VBoxContainer/NamePlate.add_theme_font_override("font", load(FONT_HEAD))
 	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
 	_layout.call_deferred()
+	build_spots.call_deferred()
 
 func build_clues() -> void:
 	pass
@@ -359,3 +371,42 @@ func clue_name(id: String) -> String:
 		if c["id"] == id:
 			return c["name"]
 	return id
+
+func build_spots() -> void:
+	spot_layer = Control.new()
+	spot_layer.name = "SpotLayer"
+	add_child(spot_layer)
+	_rect(spot_layer, 0, 0, 1, 1, 420, 0, 0, -240)
+	for i in spots.size():
+		var r: Rect2 = spots[i]["rect"]
+		var cr:= ColorRect.new()
+		cr.color = Color(1,1,1, SPOT_FAINT)
+		cr.mouse_filter = cr.MOUSE_FILTER_IGNORE
+		spot_layer.add_child(cr)
+		_rect(cr, r.position.x, r.position.y, r.position.x + r.size.x, r.position.y + r.size.y, 0,0,0,0)
+		var b:= Button.new()
+		b.name = "Spot" + str(i)
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.pressed.connect(search_spot.bind(i))
+		b.mouse_entered.connect(_spot_hover.bind(cr,true))
+		b.mouse_exited.connect(_spot_hover.bind(cr,false))
+		spot_layer.add_child(b)
+		_rect(b, r.position.x, r.position.y, r.position.x + r.size.x, r.position.y + r.size.y, 0, 0, 0, 0)
+
+func _spot_hover(cr: ColorRect, on: bool) -> void:
+	cr.color - Color(1,1,1, SPOT_HOVER) if on else Color(1,1,1,SPOT_FAINT)
+
+func search_spot(i: int) -> void:
+	Global.click()
+	var clues: Array = case_data["clues"]
+	if i >= clues.size():
+		$Dialogue.say("You", "Nothing there.")
+		return
+	var cid: String = clues[i]["id"]
+	if has_clue(cid):
+		$Dialogue.say("You", "You already went through " + str(spots[i]["name"]) + ".")
+		return
+	add_clue(cid)
+	$Dialogue.say("You", "You check " + str(spots[i]["name"]) + " and find: " + clue_detail(cid))
