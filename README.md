@@ -17,7 +17,7 @@ Pick a case from the Menu. Click a suspect to hear their story and get clues fro
 8. Solved Cases stay solved.
 9. Overall Paper and typewriter looks.
 
-## Wanna Run It?
+## How Can I Run It Locally?
 1. Install Godot 4.7.2 from godotengine.org. The normal version, not the .NET one.
 2. Clone the repo, or hit Code > Download ZIP and unzip it.
 3. Open Godot, click Import, pick project.godot inside the folder.
