@@ -26,7 +26,7 @@ Pick a case from the Menu. Click a suspect to hear their story and get clues fro
 Day 1 - Setting up case 1 and the JSON system along with the game base (Suspect list, Clue List, and Accuse)
 Day 2 - Introduced the typewriter effects and interactive features like Ask, Talk, and Present(shows the reaction)
 Day 3 - Worked on background, a room for suspects, scrolling side panel, end screen, and the main menu.
-Day 4 - Made clues come out of asking people, gave each suspect their own clue and mood, memory for solved cases, fonts, UI sound, and case 3. Added this readme and made the repo live.
-
+Day 4 - Made clues come out of asking people, gave each suspect their own clue and mood, memory for solved cases, fonts, UI sound, case 3, evidence board, and fixed some bugs. Added this readme and made the repo live.
+Day 5 - Pushed everything to git, Made the clues searchable in the room, Player instruction page, Case Closed screen with explanation, and web export.
 ## What Next? 
 This game is still in progress, more cases are coming. Tie up your belts as you're gonna experience a mystery.
