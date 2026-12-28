@@ -57,6 +57,9 @@
 	  "contradictions": [
         "Her lipstick is on a cup, yet she says she never visited."
 	  ],
+	  "contradiction_clues": {
+		"c2": "One of the cups has Rhea's lipstick, placing her at the green room despite her statement."
+	  },
 	  "reactions": {
 		"c2": "I saw him at 9:15. I drank my own tea and left."
 	  },
@@ -82,6 +85,9 @@
 	  "contradictions": [
         "Claims to have practised in the dark, but had the casting notes on his phone."
 	  ],
+	  "contradiction_clues": {
+		"c6": "Dev's phone contains casting notes photographed at 9:20, which he says he could not see while practising in the dark."
+	  },
 	  "reactions": {
 		"c6": "I only looked. I didn't touch him."
 	  },
@@ -107,6 +113,9 @@
 	  "contradictions": [
         "Says she never left, but a crown thread is in the green room."
 	  ],
+	  "contradiction_clues": {
+		"c7": "Gold crown thread was found in the green room, although Farah says she stayed in the wardrobe room."
+	  },
 	  "reactions": {
 		"c7": "I dropped the crown off before nine. Before the tea."
 	  },
@@ -132,6 +141,9 @@
 	  "contradictions": [
         "The fuse box is beside the green room, not in the booth."
 	  ],
+	  "contradiction_clues": {
+		"c4": "The fuse box is beside the green room, where Kabir says he never went."
+	  },
 	  "reactions": {
 		"c4": "A fuse is a fuse. I reset it from the booth.",
 		"c5": "Plenty of people borrow my keys.",

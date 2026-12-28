@@ -28,13 +28,34 @@
 	]
   },
   "timeline": [
-	{"time": "7:00 PM", "event": "All four suspects arrive."},
-	{"time": "8:15 PM", "event": "Dr. Wells announces his midnight revelation."},
-	{"time": "8:40 PM", "event": "An argument is overheard near the library."},
-	{"time": "9:05 PM", "event": "Security cameras stop recording."},
-	{"time": "9:14 PM", "event": "Power is restored."},
-	{"time": "9:30 PM", "event": "A glass breaks near the study."},
-	{"time": "10:30 PM", "event": "The body is discovered."}
+	{
+	  "time": "7:00 PM",
+	  "event": "All four suspects arrive."
+	},
+	{
+	  "time": "8:15 PM",
+	  "event": "Dr. Wells announces his midnight revelation."
+	},
+	{
+	  "time": "8:40 PM",
+	  "event": "An argument is overheard near the library."
+	},
+	{
+	  "time": "9:05 PM",
+	  "event": "Security cameras stop recording."
+	},
+	{
+	  "time": "9:14 PM",
+	  "event": "Power is restored."
+	},
+	{
+	  "time": "9:30 PM",
+	  "event": "A glass breaks near the study."
+	},
+	{
+	  "time": "10:30 PM",
+	  "event": "The body is discovered."
+	}
   ],
   "suspects": [
 	{
@@ -51,13 +72,22 @@
 		"Claims she never entered the study, but her fingerprints are on a document inside.",
         "Says she heard a glass break at 9:30 PM, but initially places herself outside the kitchen."
 	  ],
+	  "contradiction_clues": {
+		"c4": "The camera logs show a second administrator login while Eleanor had access to the system; this conflicts with her account of where she was during the outage."
+	  },
 	  "reactions": {
 		"c1": "That diary was private. You shouldn't be reading it.",
 		"c4": "I had access to the security system, not the authority to change it."
 	  },
 	  "sprite": "A",
-	  "faces": {"c1": "unhappy", "c4": "nervous"},
-	  "gives": ["c1", "c4"]
+	  "faces": {
+		"c1": "unhappy",
+		"c4": "nervous"
+	  },
+	  "gives": [
+		"c1",
+        "c4"
+	  ]
 	},
 	{
 	  "id": "s2",
@@ -73,13 +103,22 @@
 		"His shoes were dry despite claiming to have been outside during heavy rainfall.",
         "A witness heard his voice near the study after 9 PM."
 	  ],
+	  "contradiction_clues": {
+		"c2": "His shoes are completely dry despite his claim that he spent the evening outside in heavy rain."
+	  },
 	  "reactions": {
 		"c2": "You think an argument makes me a murderer?",
 		"c5": "I didn't know that photograph existed."
 	  },
 	  "sprite": "B",
-	  "faces": {"c2": "angry", "c5": "surprised"},
-	  "gives": ["c2", "c5"]
+	  "faces": {
+		"c2": "angry",
+		"c5": "surprised"
+	  },
+	  "gives": [
+		"c2",
+        "c5"
+	  ]
 	},
 	{
 	  "id": "s3",
@@ -95,13 +134,23 @@
 		"A library book was found with fresh fingerprints that do not match her explanation.",
         "She knows about a blue folder that nobody mentioned during the initial interview."
 	  ],
+	  "contradiction_clues": {
+		"c3": "The blue folder contains evidence about Dasha's research, matching the folder she knew about before it was mentioned.",
+		"c6": "A duplicate study key was found in the library, where Dasha claimed to have remained."
+	  },
 	  "reactions": {
 		"c3": "Why are you so interested in that particular folder?",
 		"c6": "A duplicate key? That is an absurd accusation."
 	  },
 	  "sprite": "Dasha",
-	  "faces": {"c3": "unhappy", "c6": "nervous"},
-	  "gives": ["c3", "c6"]
+	  "faces": {
+		"c3": "unhappy",
+		"c6": "nervous"
+	  },
+	  "gives": [
+		"c3",
+        "c6"
+	  ]
 	},
 	{
 	  "id": "s4",
@@ -117,24 +166,66 @@
 		"His phone registered activity at 9:18 PM.",
         "He initially denies receiving any letters, but one is found in his luggage."
 	  ],
+	  "contradiction_clues": {
+		"c7": "The anonymous letters were sent through a private estate mailbox and one was found in Jonathan's luggage.",
+		"c8": "Jonathan's phone was active at 9:18 PM, during the period he claimed to be asleep."
+	  },
 	  "reactions": {
 		"c7": "Those letters have nothing to do with Adrian.",
 		"c8": "I never said I was asleep at exactly nine."
 	  },
 	  "sprite": "C",
-	  "faces": {"c7": "sad", "c8": "angry"},
-	  "gives": ["c7", "c8"]
+	  "faces": {
+		"c7": "sad",
+		"c8": "angry"
+	  },
+	  "gives": [
+		"c7",
+        "c8"
+	  ]
 	}
   ],
   "clues": [
-	{"id": "c1", "name": "The Altered Appointment Diary", "detail": "A meeting between Dasha and Wells was deliberately removed from the appointment diary. Eleanor knew about the meeting but concealed it."},
-	{"id": "c2", "name": "The Dry Shoes", "detail": "Marcus claims to have spent the evening outside in heavy rain. His shoes are completely dry. His story is unreliable."},
-	{"id": "c3", "name": "The Blue Folder", "detail": "The folder contains proof that Dasha manipulated research data. Wells had written her name on its final page."},
-	{"id": "c4", "name": "Security System Logs", "detail": "The camera system was manually disabled using an administrator account. Eleanor had access, but the logs show an unusual second login."},
-	{"id": "c5", "name": "The Burnt Photograph", "detail": "A photograph shows Marcus and Wells together at an academic conference years earlier. Someone attempted to destroy it."},
-	{"id": "c6", "name": "The Duplicate Key", "detail": "A duplicate study key is discovered in a locked drawer in the library. Dasha denies knowing about it."},
-	{"id": "c7", "name": "The Anonymous Letters", "detail": "Jonathan received letters suggesting that his inheritance was based on forged documents. The letters were sent using a private estate mailbox."},
-	{"id": "c8", "name": "The Phone Activity", "detail": "Jonathan's phone was active during the period he claimed to be asleep. However, the activity alone cannot establish where he was."}
+	{
+	  "id": "c1",
+	  "name": "The Altered Appointment Diary",
+	  "detail": "A meeting between Dasha and Wells was deliberately removed from the appointment diary. Eleanor knew about the meeting but concealed it."
+	},
+	{
+	  "id": "c2",
+	  "name": "The Dry Shoes",
+	  "detail": "Marcus claims to have spent the evening outside in heavy rain. His shoes are completely dry. His story is unreliable."
+	},
+	{
+	  "id": "c3",
+	  "name": "The Blue Folder",
+	  "detail": "The folder contains proof that Dasha manipulated research data. Wells had written her name on its final page."
+	},
+	{
+	  "id": "c4",
+	  "name": "Security System Logs",
+	  "detail": "The camera system was manually disabled using an administrator account. Eleanor had access, but the logs show an unusual second login."
+	},
+	{
+	  "id": "c5",
+	  "name": "The Burnt Photograph",
+	  "detail": "A photograph shows Marcus and Wells together at an academic conference years earlier. Someone attempted to destroy it."
+	},
+	{
+	  "id": "c6",
+	  "name": "The Duplicate Key",
+	  "detail": "A duplicate study key is discovered in a locked drawer in the library. Dasha denies knowing about it."
+	},
+	{
+	  "id": "c7",
+	  "name": "The Anonymous Letters",
+	  "detail": "Jonathan received letters suggesting that his inheritance was based on forged documents. The letters were sent using a private estate mailbox."
+	},
+	{
+	  "id": "c8",
+	  "name": "The Phone Activity",
+	  "detail": "Jonathan's phone was active during the period he claimed to be asleep. However, the activity alone cannot establish where he was."
+	}
   ],
   "psychological_analysis": {
 	"enabled": true,
@@ -161,10 +252,20 @@
       "Who else had access to the study?"
 	]
   },
-"room_clues": ["c5", "", "c6", "c1", "c3"],
+  "room_clues": [
+	"c5",
+	"",
+	"c6",
+	"c1",
+    "c3"
+  ],
   "solution": {
 	"culprit": "s3",
-	"required_clues": ["c1", "c3", "c6"],
+	"required_clues": [
+	  "c1",
+	  "c3",
+      "c6"
+	],
 	"explanation": "Dasha had a motive to prevent Wells from exposing her research fraud. The altered appointment diary establishes their secret meeting. The blue folder establishes the motive. The duplicate key connects her to the restricted study. The other suspects concealed unrelated secrets, making them credible red herrings."
   }
 }

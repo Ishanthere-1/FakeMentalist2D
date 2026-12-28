@@ -57,6 +57,9 @@
 	  "contradictions": [
         "Her 2 AM entry is written in morning ink."
 	  ],
+	  "contradiction_clues": {
+		"c6": "The drip chart's 2 AM entry was added later, contradicting Anita's claim that she checked it at two."
+	  },
 	  "reactions": {
 		"c7": "I filled it in at five. I never went in."
 	  },
@@ -82,6 +85,9 @@
 	  "contradictions": [
         "His car was seen at midnight."
 	  ],
+	  "contradiction_clues": {
+		"c8": "Rohan's car was recorded leaving at 12:30 AM, after he claimed he had already left and not returned."
+	  },
 	  "reactions": {
 		"c8": "I came at twelve. She said no, and I left at half past."
 	  },
@@ -107,6 +113,9 @@
 	  "contradictions": [
         "Says he slept, but his badge opened Room 9."
 	  ],
+	  "contradiction_clues": {
+		"c2": "Dr. Sen's badge opened Room 9 at 2:12 AM, while he claims he was asleep and had not been paged."
+	  },
 	  "reactions": {
 		"c2": "Badges get left lying around.",
 		"c3": "Sen is my mother's name. That is no crime.",
@@ -136,6 +145,7 @@
 	  "contradictions": [
         "Says he heard nothing, but knows the storm woke the backup generator."
 	  ],
+	  "contradiction_clues": {},
 	  "reactions": {
 		"c1": "A white coat. I saw it. I didn't see a face."
 	  },

@@ -57,6 +57,9 @@
 	  "contradictions": [
         "Says she heard nothing, but knows Harish left angry."
 	  ],
+	  "contradiction_clues": {
+		"c7": "The guard's note places Harish's taxi at the gate at 10:50, after the argument she claims not to have heard."
+	  },
 	  "reactions": {
 		"c6": "Fine. I was going to leave. That isn't a crime.",
 		"c5": "That isn't Papa's glove. His hands were small."
@@ -84,6 +87,9 @@
 	  "contradictions": [
         "Says the car never moved after 10, but the gate log disagrees."
 	  ],
+	  "contradiction_clues": {
+		"c3": "The gate log records the car leaving at 11:35 and returning at 12:10."
+	  },
 	  "reactions": {
 		"c3": "That log is wrong. The guard sleeps.",
 		"c5": "Many drivers wear gloves like that.",
@@ -113,6 +119,9 @@
 	  "contradictions": [
         "Claims she slept through, yet the pill bottle is sealed."
 	  ],
+	  "contradiction_clues": {
+		"c4": "Her sleeping pill bottle is still sealed, so the pills she says she took were never used."
+	  },
 	  "reactions": {
 		"c4": "All right. I was awake. I heard the car go out late.",
 		"c2": "The window was shut when I went up."
@@ -140,6 +149,9 @@
 	  "contradictions": [
         "Says he left at 10:30, but was heard at 10:45."
 	  ],
+	  "contradiction_clues": {
+		"c7": "The guard's note records Harish's taxi leaving at 10:50, twenty minutes after his claimed departure."
+	  },
 	  "reactions": {
 		"c7": "So we argued. He was alive when I left."
 	  },

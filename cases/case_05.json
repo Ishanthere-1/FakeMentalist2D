@@ -57,6 +57,9 @@
 	  "contradictions": [
         "Claims an evening flight, but his boarding pass says morning."
 	  ],
+	  "contradiction_clues": {
+		"c1": "Anil's boarding pass shows a 6:00 AM departure, not the evening flight he claimed."
+	  },
 	  "reactions": {
 		"c1": "The airline changed it. I forgot.",
 		"c2": "Uncle gave me that code years ago.",
@@ -86,6 +89,9 @@
 	  "contradictions": [
         "Her copies are timestamped 9:05 at the shop."
 	  ],
+	  "contradiction_clues": {
+		"c7": "The ledger copies are timestamped 9:05 PM at the shop, after Lata says she left."
+	  },
 	  "reactions": {
 		"c7": "I copied it to protect myself. I left by 9:15."
 	  },
@@ -111,6 +117,9 @@
 	  "contradictions": [
         "Says he never moved, but he did not see the back door open."
 	  ],
+	  "contradiction_clues": {
+		"c8": "Joseph's food receipt places him two streets away at 10:40 PM, so he was not at the front door all night."
+	  },
 	  "reactions": {
 		"c8": "I was gone twenty minutes. I was hungry."
 	  },
@@ -136,6 +145,9 @@
 	  "contradictions": [
         "Says she never touched it, but the glass copy is her work."
 	  ],
+	  "contradiction_clues": {
+		"c5": "A glass copy of the ninth stone was found, contradicting Pooja's claim that she never touched it."
+	  },
 	  "reactions": {
 		"c5": "He asked for the copy. I have his message."
 	  },

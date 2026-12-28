@@ -10,6 +10,7 @@ var reactions := {}
 var picked_sprite := ""
 var faces := {}
 var gives = []
+var contradiction_clues: Dictionary = {}
 const FONT_BODY = "res://SpecialElite-Regular.ttf"
 const FONT_HEAD = "res://CourierPrime-BoldItalic.ttf"
 var started_at := 0
@@ -59,6 +60,7 @@ func _ready() -> void:
 	$SidePanel/PanelScroll/VBox/Result.add_theme_color_override("font_color", INK)
 	build_suspects()
 	$SidePanel/PanelScroll/VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
+	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/ChallengeButton.pressed.connect(_on_challenge)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/PresentButton.pressed.connect(_on_present)
@@ -112,6 +114,7 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 			faces = s.get("faces", {})
 			picked_sprite = s.get("sprite", "")
 			gives = s.get("gives", [])
+			contradiction_clues = s.get("contradiction_clues", {})
 	for c in $Cast.get_children():
 		var tag:= c.get_node_or_null("Mood") as Label
 		if tag != null:
@@ -187,6 +190,22 @@ func _on_present() -> void:
 		return
 	$Dialogue.say(picked_name, reactions.get(shown, "They have nothing to say about that."))
 	set_face(picked_sprite, faces.get(shown, "unhappy"))
+
+func _on_challenge() -> void:
+	Global.click()
+	if picked_name == "":
+		return
+	var shown:= ""
+	for cb in $SidePanel/PanelScroll/VBox/Cluelist.get_children():
+		if cb.button_pressed:
+			shown = cb.get_meta("clue_id")
+	if shown == "":
+		$Dialogue.say("You", "Select a clue from the case file before challenging a statement. ")
+		return
+	var contradiction: String = str(contradiction_clues.get(shown, ""))
+	if contradiction == "":
+		$Dialogue.say("You", " Your statement was: \"" + picked_line + "\"\n\nBut" + clue_name(shown) + " shows: " + contradiction)
+		set_face(picked_sprite, faces.get(shown, "nervous"))
 
 func set_face(who: String, mood: String) -> void:
 	var rect := $Cast.get_node_or_null("Char" + who)

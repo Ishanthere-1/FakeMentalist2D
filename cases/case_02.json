@@ -53,6 +53,9 @@
 	  "contradictions": [
         "Says he loaded all evening, but the tally stops at 10:50."
 	  ],
+	  "contradiction_clues": {
+		"c8": "The parcel tally's final entry is at 10:50, well before his claim that he loaded until 11:30."
+	  },
 	  "reactions": {
 		"c8": "I dozed off. Please don't tell the company.",
 		"c1": "That clock was right. I set it myself."
@@ -80,6 +83,9 @@
 	  "contradictions": [
         "Says she left at 10:30, but a glass was still warm at 11:35."
 	  ],
+	  "contradiction_clues": {
+		"c3": "One of the tea stall glasses was still warm at 11:35, long after she says she went home."
+	  },
 	  "reactions": {
 		"c1": "Half the station drinks my chai.",
 		"c3": "Those glasses are not mine.",
@@ -109,6 +115,9 @@
 	  "contradictions": [
         "Says they never met, but his torn ticket carries Bansal's writing."
 	  ],
+	  "contradiction_clues": {
+		"c2": "The torn ticket carries Bansal's handwriting and a note about their 10:45 meeting."
+	  },
 	  "reactions": {
 		"c2": "We spoke at 10:45. He was alive and counting money.",
 		"c5": "I wear size eleven."
@@ -136,6 +145,9 @@
 	  "contradictions": [
         "Says he never left, but wet prints lead to his box."
 	  ],
+	  "contradiction_clues": {
+		"c5": "Wet footprints lead from the stall to the signal box, contradicting his claim that he never left his post."
+	  },
 	  "reactions": {
 		"c5": "I got tea before she shut. That is all.",
 		"c7": "So the log has a gap. I was thirsty."

@@ -198,8 +198,8 @@ layout_mode = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
-offset_left = 420.0
-offset_top = -180.0
+offset_left = 448.0
+offset_top = -183.0
 grow_vertical = 0
 mouse_filter = 2
 
