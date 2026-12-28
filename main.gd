@@ -236,6 +236,15 @@ func build_verdict() -> void:
 	next.pressed.connect(go_next)
 	panel.add_child(next)
 	_rect(next,0,1,0,1,60,-90,260,-40)
+	var back := Button.new()
+	back.text = "Back to Menu"
+	back.pressed.connect(go_menu)
+	panel.add_child(back)
+	_rect(back, 0,1,0,1,280,-90,480,-40)
+
+func go_menu() -> void:
+	Global.click()
+	get_tree().change_scene_to_file("res://menu.tscn")
 
 func go_next() -> void:
 	Global.click()

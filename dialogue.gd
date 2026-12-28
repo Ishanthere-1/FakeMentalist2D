@@ -24,13 +24,20 @@ func say(speaker: String, line: String) -> void:
 		t.visible_characters = i + 1 
 		if i % 3 == 0 and line[i] != "":
 			$TypingSound.play(1.5)
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.03).timeout
 		if my_line != line_id:
 			return
 	t.visible_characters = -1
 	$TypingSound.stop()
 	typing = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	if typing and event is InputEventMouseButton and event.pressed:
-		skip = true
+func stop_typing() -> void:
+	line_id += 1
+	typing = false
+	$PanelContainer/VBoxContainer/DialogueText.visible_characters = -1
+	$TypingSound.stop()
+
+func _input(event: InputEvent) -> void:
+	if typing and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if $PanelContainer.get_global_rect().has_point(event.position):
+			stop_typing()

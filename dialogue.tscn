@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtj4f3500rjhl"]
 
 [ext_resource type="Script" uid="uid://dlkys42vsiju1" path="res://dialogue.gd" id="1_kp46k"]
-[ext_resource type="AudioStream" uid="uid://uh5f2md8sdy" path="res://soundreality-keyboard-typing-sfx-525007.mp3" id="2_oi3j2"]
+[ext_resource type="AudioStream" uid="uid://b7hp27m0e71nw" path="res://addons/dragon-studio-keyboard-typing-sound-effect-335503.mp3" id="2_oi3j2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfvix"]
 
