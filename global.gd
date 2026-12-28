@@ -4,7 +4,10 @@ var case_file := "res://cases/case_02.json"
 var case_list := [
 	"res://cases/case_01.json",
 	"res://cases/case_02.json",
-	"res://cases/case_03.json"
+	"res://cases/case_03.json",
+	"res://cases/case_04.json",
+	"res://cases/case_05.json",
+	"res://cases/case_06.json"
 ]
 var solved = []
 var click_player: AudioStreamPlayer2D 

@@ -1,43 +1,231 @@
 {
-	"id": "case_02",
-	"title": "The Last Train",
-	"brief": "Station master Bansal was found on dead on platform one at 11:40 PM, ten minutes after the last train left. Three people were still at the station.",
-	"suspects": [
-		{"id": "s1", 
-		"name": "Aarav",
-		"role": "Porter",
-		"statement": "I was loading goods on platform two the whole time.",
-		"reactions": {"c1": "That clock has been wrong for weeks.", "c2": "I never go near the first class coaches."},
-		"sprite": "A",
-		"faces": {"c1": "unhappy"},
-		"gives": ["c1", "c2"]},
-		{
-		"id": "s2",
-		"name": "Meera", 
-		"role": "Tea Stall",
-		"statement": "I shut the stall at half ten and went home.",
-		"reactions": {"c3": "Those glasses are not mine.", "c4": "Anyone could have dropped a key in that drain."},
-		"sprite": "Dasha",
-		"faces": {"c3": "unhappy"},
-		"gives": ["c3", "c4"]},
-		{
-		"id": "s3",
-		"name": "Inspector Rathore",
-		"role": "Passenger",
-		"statement": "I waited in the first class room and never met him.",
-		"reactions": {"c2": "My ticket? I still have it.", "c5": "Big boots, not mine."},
-		"sprite": "B",
-		"faces": {"c2": "unhappy"},
-		"gives": ["c5", "c2"]
-		}
-	 ],
-	"clues": [
-  { "id": "c1", "name": "Platform clock", "detail": "Stopped at 11:25, chai stain on the glass." },
-  { "id": "c2", "name": "Torn ticket", "detail": "Half a first class ticket, under the bench." },
-  { "id": "c3", "name": "Two glasses", "detail": "On the stall counter, one still warm at 11:35." },
-  { "id": "c4", "name": "Locker key", "detail": "Station cash locker key, in the drain behind the tea stall." },
-  { "id": "c5", "name": "Footprints", "detail": "Wet prints, size nine, from the stall to the signal box." }
- ],
-"room_clues": ["c2", "c3", "c4", "c5", "c1"],
- "solution": { "culprit": "s2", "required_clues": ["c1", "c3", "c4"] }
+  "id": "case_02",
+  "title": "The Last Train",
+  "difficulty": "Medium",
+  "genre": "Railway Mystery",
+  "location": "Kalyanpur Station",
+  "victim": {
+	"name": "Mohan Bansal",
+	"age": 49,
+	"occupation": "Station master",
+	"cause": "Blow to the head",
+	"discovery": "Found on platform one at 11:40 PM"
+  },
+  "brief": "Station master Bansal was found dead on platform one at 11:40 PM, ten minutes after the last train left.",
+  "environment": {
+	"weather": "Fog",
+	"power_outage": false,
+	"special_objects": [
+	  "Stopped clock",
+	  "Two glasses",
+      "Locker key"
+	]
+  },
+  "timeline": [
+	{
+	  "time": "10:30 PM",
+	  "event": "The tea stall shutter comes down."
+	},
+	{
+	  "time": "11:00 PM",
+	  "event": "Bansal begins counting the cash locker."
+	},
+	{
+	  "time": "11:30 PM",
+	  "event": "The last train leaves."
+	},
+	{
+	  "time": "11:40 PM",
+	  "event": "The body is found."
+	}
+  ],
+  "suspects": [
+	{
+	  "id": "s1",
+	  "name": "Aarav",
+	  "role": "Porter",
+	  "age": 26,
+	  "personality": "Nervous, honest",
+	  "motive": "Bansal had docked his wages twice.",
+	  "statement": "I was loading goods on platform two the whole time.",
+	  "secret": "He was asleep on the parcel sacks.",
+	  "alibi": "Loading on platform two until 11:30.",
+	  "contradictions": [
+        "Says he loaded all evening, but the tally stops at 10:50."
+	  ],
+	  "reactions": {
+		"c8": "I dozed off. Please don't tell the company.",
+		"c1": "That clock was right. I set it myself."
+	  },
+	  "sprite": "B",
+	  "faces": {
+		"c8": "nervous",
+		"c1": "surprised"
+	  },
+	  "gives": [
+		"c8",
+        "c2"
+	  ]
+	},
+	{
+	  "id": "s2",
+	  "name": "Meera",
+	  "role": "Tea stall owner",
+	  "age": 41,
+	  "personality": "Warm, sharp",
+	  "motive": "Bansal had caught her borrowing from the station locker.",
+	  "statement": "I shut the stall at half past ten and went home.",
+	  "secret": "She owes money and had a copy of the locker key.",
+	  "alibi": "Home from 10:30 PM.",
+	  "contradictions": [
+        "Says she left at 10:30, but a glass was still warm at 11:35."
+	  ],
+	  "reactions": {
+		"c1": "Half the station drinks my chai.",
+		"c3": "Those glasses are not mine.",
+		"c4": "Anyone could drop a key in that drain."
+	  },
+	  "sprite": "A",
+	  "faces": {
+		"c1": "nervous",
+		"c3": "unhappy",
+		"c4": "angry"
+	  },
+	  "gives": [
+		"c5",
+        "c7"
+	  ]
+	},
+	{
+	  "id": "s3",
+	  "name": "Inspector Rathore",
+	  "role": "Passenger",
+	  "age": 53,
+	  "personality": "Stiff, evasive",
+	  "motive": "Bansal had filed a complaint against him.",
+	  "statement": "I waited in the first class room and never met him.",
+	  "secret": "He met Bansal at 10:45 to beg him to drop the complaint.",
+	  "alibi": "Alone in the waiting room.",
+	  "contradictions": [
+        "Says they never met, but his torn ticket carries Bansal's writing."
+	  ],
+	  "reactions": {
+		"c2": "We spoke at 10:45. He was alive and counting money.",
+		"c5": "I wear size eleven."
+	  },
+	  "sprite": "Dasha",
+	  "faces": {
+		"c2": "angry",
+		"c5": "unhappy"
+	  },
+	  "gives": [
+		"c6",
+        "c3"
+	  ]
+	},
+	{
+	  "id": "s4",
+	  "name": "Iqbal",
+	  "role": "Signalman",
+	  "age": 38,
+	  "personality": "Calm, careful",
+	  "motive": "Bansal was about to report him for leaving his post.",
+	  "statement": "I never left the signal box.",
+	  "secret": "He went to the stall for tea at 10:20 and left his post.",
+	  "alibi": "In the signal box all night.",
+	  "contradictions": [
+        "Says he never left, but wet prints lead to his box."
+	  ],
+	  "reactions": {
+		"c5": "I got tea before she shut. That is all.",
+		"c7": "So the log has a gap. I was thirsty."
+	  },
+	  "sprite": "C",
+	  "faces": {
+		"c5": "nervous",
+		"c7": "sad"
+	  },
+	  "gives": [
+		"c2",
+        "c4"
+	  ]
+	}
+  ],
+  "clues": [
+	{
+	  "id": "c1",
+	  "name": "Platform clock",
+	  "detail": "Knocked off the wall by the door. Stopped at 11:25, fresh chai on the glass."
+	},
+	{
+	  "id": "c2",
+	  "name": "Torn ticket",
+	  "detail": "Under the floorboard edge: half a ticket with 'complaint, 10:45' in Bansal's writing."
+	},
+	{
+	  "id": "c3",
+	  "name": "Two glasses",
+	  "detail": "On the sideboard, two stall glasses. One was still warm at 11:35."
+	},
+	{
+	  "id": "c4",
+	  "name": "Locker key",
+	  "detail": "A copied cash locker key, in the drain behind the tea stall."
+	},
+	{
+	  "id": "c5",
+	  "name": "Footprints",
+	  "detail": "Wet size nine prints from the stall to the signal box, already half dry."
+	},
+	{
+	  "id": "c6",
+	  "name": "Locker ledger",
+	  "detail": "In Bansal's hand: 'Short again. M has till tonight.'"
+	},
+	{
+	  "id": "c7",
+	  "name": "Signal log",
+	  "detail": "No entry between 10:15 and 10:30."
+	},
+	{
+	  "id": "c8",
+	  "name": "Parcel tally",
+	  "detail": "Aarav's last entry is at 10:50."
+	}
+  ],
+  "room_clues": [
+	"c6",
+	"c1",
+	"c3",
+	"c2",
+    "c5"
+  ],
+  "psychological_analysis": {
+	"enabled": true,
+	"mechanics": [
+	  "Contradiction detection",
+	  "Selective questioning",
+      "Bluff detection"
+	],
+	"warning": "Nervousness is not proof. Corroborate everything."
+  },
+  "interrogation": {
+	"questions": [
+	  "Where were you at the time of death?",
+	  "When did you last see the victim?",
+      "Who gains from this death?"
+	],
+	"special_questions": [
+      "What haven't you told me?"
+	]
+  },
+  "solution": {
+	"culprit": "s2",
+	"required_clues": [
+	  "c1",
+	  "c3",
+      "c4"
+	],
+	"explanation": "Bansal died at 11:25. A warm glass and fresh chai on the clock put someone from the stall there, long after Meera says she left. The copied key shows what she was after."
+  }
 }

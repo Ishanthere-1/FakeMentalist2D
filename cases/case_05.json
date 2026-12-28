@@ -1,0 +1,229 @@
+{
+  "id": "case_05",
+  "title": "The Ninth Stone",
+  "difficulty": "Hard",
+  "genre": "Heist Gone Wrong",
+  "location": "Mehta Jewellers back office",
+  "victim": {
+	"name": "Suresh Mehta",
+	"age": 64,
+	"occupation": "Jeweller",
+	"cause": "Smothered",
+	"discovery": "Found slumped at his desk at 8 AM"
+  },
+  "brief": "Jeweller Suresh Mehta was found dead at his desk. The safe was closed and only one stone was missing. Nothing was forced.",
+  "environment": {
+	"weather": "Humid",
+	"power_outage": true,
+	"special_objects": [
+	  "Wet cushion",
+	  "Alarm panel",
+      "Glass stone"
+	]
+  },
+  "timeline": [
+	{
+	  "time": "8:00 PM",
+	  "event": "Shop closes."
+	},
+	{
+	  "time": "10:00 PM",
+	  "event": "Mehta stays to check nine stones."
+	},
+	{
+	  "time": "10:30 PM",
+	  "event": "Power cut."
+	},
+	{
+	  "time": "10:50 PM",
+	  "event": "Power returns."
+	},
+	{
+	  "time": "8:00 AM",
+	  "event": "The body is found."
+	}
+  ],
+  "suspects": [
+	{
+	  "id": "s1",
+	  "name": "Anil Mehta",
+	  "role": "Nephew",
+	  "age": 31,
+	  "personality": "Charming, careless",
+	  "motive": "Debts, and a will about to be rewritten.",
+	  "statement": "I flew to Pune that evening. I wasn't in the city.",
+	  "secret": "His flight was at 6 AM, not 8 PM.",
+	  "alibi": "In Pune from 9 PM.",
+	  "contradictions": [
+        "Claims an evening flight, but his boarding pass says morning."
+	  ],
+	  "reactions": {
+		"c1": "The airline changed it. I forgot.",
+		"c2": "Uncle gave me that code years ago.",
+		"c3": "I lost that button weeks ago."
+	  },
+	  "sprite": "B",
+	  "faces": {
+		"c1": "nervous",
+		"c2": "nervous",
+		"c3": "angry"
+	  },
+	  "gives": [
+		"c7",
+        "c8"
+	  ]
+	},
+	{
+	  "id": "s2",
+	  "name": "Lata Iyer",
+	  "role": "Accountant",
+	  "age": 47,
+	  "personality": "Exact, cold",
+	  "motive": "Mehta accused her of errors in the books.",
+	  "statement": "I left at eight with everyone else.",
+	  "secret": "She came back at 9 to copy the ledger.",
+	  "alibi": "Home from 8:30 PM.",
+	  "contradictions": [
+        "Her copies are timestamped 9:05 at the shop."
+	  ],
+	  "reactions": {
+		"c7": "I copied it to protect myself. I left by 9:15."
+	  },
+	  "sprite": "A",
+	  "faces": {
+		"c7": "unhappy"
+	  },
+	  "gives": [
+		"c1",
+        "c6"
+	  ]
+	},
+	{
+	  "id": "s3",
+	  "name": "Joseph",
+	  "role": "Night guard",
+	  "age": 56,
+	  "personality": "Slow, loyal",
+	  "motive": "His pension had been refused.",
+	  "statement": "I was at the front door all night.",
+	  "secret": "He went for food during the power cut.",
+	  "alibi": "At the front door.",
+	  "contradictions": [
+        "Says he never moved, but he did not see the back door open."
+	  ],
+	  "reactions": {
+		"c8": "I was gone twenty minutes. I was hungry."
+	  },
+	  "sprite": "Dasha",
+	  "faces": {
+		"c8": "sad"
+	  },
+	  "gives": [
+		"c2",
+        "c4"
+	  ]
+	},
+	{
+	  "id": "s4",
+	  "name": "Pooja Rao",
+	  "role": "Stone setter",
+	  "age": 27,
+	  "personality": "Gifted, anxious",
+	  "motive": "Mehta paid her half what he promised.",
+	  "statement": "I never touched the ninth stone.",
+	  "secret": "She made a glass copy on his orders, for insurance.",
+	  "alibi": "At her flat all night.",
+	  "contradictions": [
+        "Says she never touched it, but the glass copy is her work."
+	  ],
+	  "reactions": {
+		"c5": "He asked for the copy. I have his message."
+	  },
+	  "sprite": "C",
+	  "faces": {
+		"c5": "nervous"
+	  },
+	  "gives": [
+		"c6",
+        "c8"
+	  ]
+	}
+  ],
+  "clues": [
+	{
+	  "id": "c1",
+	  "name": "Boarding pass",
+	  "detail": "Anil's: departs 6:00 AM, not 8:00 PM."
+	},
+	{
+	  "id": "c2",
+	  "name": "Alarm log",
+	  "detail": "Back door disarmed at 10:34 with the family code, during the cut."
+	},
+	{
+	  "id": "c3",
+	  "name": "Cuff button",
+	  "detail": "Under the floorboard gap: a monogrammed 'A.M.' button."
+	},
+	{
+	  "id": "c4",
+	  "name": "Back door",
+	  "detail": "No damage. Opened from outside with a code."
+	},
+	{
+	  "id": "c5",
+	  "name": "Glass stone",
+	  "detail": "In the sideboard tray: a fine copy of the ninth stone."
+	},
+	{
+	  "id": "c6",
+	  "name": "Insurance paper",
+	  "detail": "Behind a portrait: the stones were insured last month."
+	},
+	{
+	  "id": "c7",
+	  "name": "Ledger copies",
+	  "detail": "Lata's scans, stamped 9:05 PM."
+	},
+	{
+	  "id": "c8",
+	  "name": "Food receipt",
+	  "detail": "Joseph's, 10:40 PM, from a stall two streets away."
+	}
+  ],
+  "room_clues": [
+	"c6",
+	"c4",
+	"c5",
+	"c3",
+    "c8"
+  ],
+  "psychological_analysis": {
+	"enabled": true,
+	"mechanics": [
+	  "Contradiction detection",
+	  "Selective questioning",
+      "Bluff detection"
+	],
+	"warning": "Nervousness is not proof. Corroborate everything."
+  },
+  "interrogation": {
+	"questions": [
+	  "Where were you at the time of death?",
+	  "When did you last see the victim?",
+      "Who gains from this death?"
+	],
+	"special_questions": [
+      "What haven't you told me?"
+	]
+  },
+  "solution": {
+	"culprit": "s1",
+	"required_clues": [
+	  "c1",
+	  "c2",
+      "c3"
+	],
+	"explanation": "Anil was still in the city. He used the family code during the power cut and left his cuff button by the desk. The glass stone was Mehta's own doing."
+  }
+}

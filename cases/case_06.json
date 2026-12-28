@@ -1,0 +1,229 @@
+{
+  "id": "case_06",
+  "title": "Visiting Hours",
+  "difficulty": "Hard",
+  "genre": "Medical Mystery",
+  "location": "Sunrise Clinic, Room 9",
+  "victim": {
+	"name": "Devika Rao",
+	"age": 70,
+	"occupation": "Retired judge",
+	"cause": "Overdose through her drip",
+	"discovery": "Found at the 6 AM round"
+  },
+  "brief": "Retired judge Devika Rao died in her private clinic room. She had told a nurse that someone from an old trial was inside the building.",
+  "environment": {
+	"weather": "Storm",
+	"power_outage": true,
+	"special_objects": [
+	  "Drip chart",
+	  "Visitor pass",
+      "Old verdict file"
+	]
+  },
+  "timeline": [
+	{
+	  "time": "9:00 PM",
+	  "event": "Visiting hours end."
+	},
+	{
+	  "time": "1:00 AM",
+	  "event": "Backup power switches on."
+	},
+	{
+	  "time": "2:00 AM",
+	  "event": "Scheduled drip check."
+	},
+	{
+	  "time": "2:15 AM",
+	  "event": "The drip rate is changed."
+	},
+	{
+	  "time": "6:00 AM",
+	  "event": "The judge is found dead."
+	}
+  ],
+  "suspects": [
+	{
+	  "id": "s1",
+	  "name": "Nurse Anita",
+	  "role": "Night nurse",
+	  "age": 33,
+	  "personality": "Exhausted, caring",
+	  "motive": "She was blamed for an earlier error.",
+	  "statement": "I checked the drip at two and it was normal.",
+	  "secret": "She skipped the check and filled the chart later.",
+	  "alibi": "On the ward all night.",
+	  "contradictions": [
+        "Her 2 AM entry is written in morning ink."
+	  ],
+	  "reactions": {
+		"c7": "I filled it in at five. I never went in."
+	  },
+	  "sprite": "B",
+	  "faces": {
+		"c7": "sad"
+	  },
+	  "gives": [
+		"c2",
+        "c6"
+	  ]
+	},
+	{
+	  "id": "s2",
+	  "name": "Rohan Rao",
+	  "role": "Grandson",
+	  "age": 25,
+	  "personality": "Restless, rude",
+	  "motive": "He is named in her will.",
+	  "statement": "I left at nine and did not return.",
+	  "secret": "He returned at midnight to ask for money.",
+	  "alibi": "At home after 9 PM.",
+	  "contradictions": [
+        "His car was seen at midnight."
+	  ],
+	  "reactions": {
+		"c8": "I came at twelve. She said no, and I left at half past."
+	  },
+	  "sprite": "A",
+	  "faces": {
+		"c8": "angry"
+	  },
+	  "gives": [
+		"c5",
+        "c7"
+	  ]
+	},
+	{
+	  "id": "s3",
+	  "name": "Dr. Sameer Sen",
+	  "role": "Duty doctor",
+	  "age": 42,
+	  "personality": "Gentle, controlled",
+	  "motive": "She jailed his father on evidence later doubted.",
+	  "statement": "I was asleep in the duty room. No one paged me.",
+	  "secret": "He changed his surname after the trial.",
+	  "alibi": "Duty room from midnight.",
+	  "contradictions": [
+        "Says he slept, but his badge opened Room 9."
+	  ],
+	  "reactions": {
+		"c2": "Badges get left lying around.",
+		"c3": "Sen is my mother's name. That is no crime.",
+		"c4": "Any doctor writes like that."
+	  },
+	  "sprite": "Dasha",
+	  "faces": {
+		"c2": "nervous",
+		"c3": "angry",
+		"c4": "unhappy"
+	  },
+	  "gives": [
+		"c8",
+        "c5"
+	  ]
+	},
+	{
+	  "id": "s4",
+	  "name": "Mr. Thomas",
+	  "role": "Patient, Room 8",
+	  "age": 68,
+	  "personality": "Watchful, chatty",
+	  "motive": "He once lost a case in her court.",
+	  "statement": "I slept. My hearing aid was out.",
+	  "secret": "He saw a white coat at 2:15 and was afraid to say.",
+	  "alibi": "Asleep in Room 8.",
+	  "contradictions": [
+        "Says he heard nothing, but knows the storm woke the backup generator."
+	  ],
+	  "reactions": {
+		"c1": "A white coat. I saw it. I didn't see a face."
+	  },
+	  "sprite": "C",
+	  "faces": {
+		"c1": "nervous"
+	  },
+	  "gives": [
+		"c1",
+        "c7"
+	  ]
+	}
+  ],
+  "clues": [
+	{
+	  "id": "c1",
+	  "name": "Pump memory",
+	  "detail": "Drip rate raised at 2:15 AM."
+	},
+	{
+	  "id": "c2",
+	  "name": "Door record",
+	  "detail": "Dr. Sen's badge opened Room 9 at 2:12 AM."
+	},
+	{
+	  "id": "c3",
+	  "name": "Old verdict",
+	  "detail": "In the sideboard drawer: a file on the Kulkarni trial, with a photo of the son. It is Sameer."
+	},
+	{
+	  "id": "c4",
+	  "name": "Margin note",
+	  "detail": "A torn page by the door: the new drip rate in a doctor's handwriting matching Sen's."
+	},
+	{
+	  "id": "c5",
+	  "name": "Will draft",
+	  "detail": "Behind a portrait: Rohan's share is cut."
+	},
+	{
+	  "id": "c6",
+	  "name": "Drip chart",
+	  "detail": "The 2 AM entry was added later."
+	},
+	{
+	  "id": "c7",
+	  "name": "Ink pen",
+	  "detail": "The nurse's pen, issued at the 5 AM shift box."
+	},
+	{
+	  "id": "c8",
+	  "name": "Car sighting",
+	  "detail": "Rohan's car left at 12:30 AM."
+	}
+  ],
+  "room_clues": [
+	"c5",
+	"c4",
+	"c3",
+	"c6",
+    "c1"
+  ],
+  "psychological_analysis": {
+	"enabled": true,
+	"mechanics": [
+	  "Contradiction detection",
+	  "Selective questioning",
+      "Bluff detection"
+	],
+	"warning": "Nervousness is not proof. Corroborate everything."
+  },
+  "interrogation": {
+	"questions": [
+	  "Where were you at the time of death?",
+	  "When did you last see the victim?",
+      "Who gains from this death?"
+	],
+	"special_questions": [
+      "What haven't you told me?"
+	]
+  },
+  "solution": {
+	"culprit": "s3",
+	"required_clues": [
+	  "c1",
+	  "c2",
+      "c3"
+	],
+	"explanation": "The pump fixes the moment at 2:15. Sen's badge opened the door three minutes earlier, and the old file explains why. He was never asleep."
+  }
+}

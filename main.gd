@@ -227,7 +227,7 @@ func build_verdict() -> void:
 	body.text = verdict_text()
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_theme_font_override("font", load(FONT_BODY))
-	body.add_theme_font_size_override("font_size", 20)
+	body.add_theme_font_size_override("font_size", 16)
 	body.add_theme_color_override("font_color", Color("#1c1a17"))
 	panel.add_child(body)
 	_rect(body,0,0,1,1,60,120,-60,-110)
@@ -255,6 +255,8 @@ func verdict_text() -> String:
 	var out:= who + ", " + role + ", did it.\n\nWHAT PROVES IT"
 	for need in solution["required_clues"]:
 		out += "\n\n" + clue_name(need) + ": " + clue_detail(need)
+	if solution.has("explanation"):
+		out += "\n\n" + solution["explanation"]
 	var mins:= int((Time.get_ticks_msec() - started_at)/60000.0) 
 	out += "\n\nSolved in " + str(mins) + " min. \nDetective score: " + str(score) + "/100"
 	return out

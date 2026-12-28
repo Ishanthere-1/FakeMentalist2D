@@ -8,15 +8,21 @@ func _ready() -> void:
 	t.default_font = load(FONT_BODY)
 	t.default_font_size = 16
 	theme = t
-	$MenuBox/CaseOne.text = _case_label("res://cases/case_01.json")
-	$MenuBox/CaseTwo.text = _case_label("res://cases/case_02.json")
+	for old in [$MenuBox/CaseOne, $MenuBox/CaseTwo, $MenuBox/CaseThree]:
+		old.queue_free()
+	for i in Global.case_list.size():
+		var path: String = Global.case_list[i]
+		var b:= Button.new()
+		b.text = _case_label(path)
+		b.add_theme_font_size_override("font_size", 22)
+		b.pressed.connect(_on_case.bind(path))
+		$MenuBox.add_child(b)
+		$MenuBox.move_child(b, i)
+	for n in [$MenuBox/QuitButton, $MenuBox/HelpButton]:
+		n.add_theme_font_size_override("font_size", 22)
 	$Title.add_theme_font_override("font", load(FONT_HEAD))
 	$Title.add_theme_font_size_override("font_size", 72)
-	$MenuBox/CaseOne.pressed.connect(_on_case.bind("res://cases/case_01.json"))
-	$MenuBox/CaseTwo.pressed.connect(_on_case.bind("res://cases/case_02.json"))
 	$MenuBox/QuitButton.pressed.connect(_on_quit)
-	$MenuBox/CaseThree.pressed.connect(_on_case.bind("res://cases/case_03.json"))
-	$MenuBox/CaseThree.text = _case_label("res://cases/case_03.json")
 	$MenuBox/HelpButton.pressed.connect(toggle_help)
 
 func _on_case(path: String) -> void:

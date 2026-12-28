@@ -1,0 +1,229 @@
+{
+  "id": "case_04",
+  "title": "The Paper Crown",
+  "difficulty": "Medium",
+  "genre": "Theatre Mystery",
+  "location": "Rangmanch Theatre green room",
+  "victim": {
+	"name": "Vikram Sethi",
+	"age": 61,
+	"occupation": "Director",
+	"cause": "Poisoned tea",
+	"discovery": "Found in the green room after rehearsal"
+  },
+  "brief": "Director Vikram Sethi was found dead in the green room after the dress rehearsal. He had promised to recast the lead and name a thief the next morning.",
+  "environment": {
+	"weather": "Clear",
+	"power_outage": true,
+	"special_objects": [
+	  "Paper crown",
+	  "Two cups",
+      "Cue sheet"
+	]
+  },
+  "timeline": [
+	{
+	  "time": "9:00 PM",
+	  "event": "Rehearsal ends."
+	},
+	{
+	  "time": "9:30 PM",
+	  "event": "Sethi asks for tea."
+	},
+	{
+	  "time": "9:40 PM",
+	  "event": "A fuse blows. The lights go out."
+	},
+	{
+	  "time": "9:55 PM",
+	  "event": "Lights return."
+	},
+	{
+	  "time": "10:10 PM",
+	  "event": "The body is found."
+	}
+  ],
+  "suspects": [
+	{
+	  "id": "s1",
+	  "name": "Rhea Kapoor",
+	  "role": "Lead actor",
+	  "age": 29,
+	  "personality": "Dramatic, proud",
+	  "motive": "Sethi was about to give her role away.",
+	  "statement": "I was in my dressing room taking off my makeup.",
+	  "secret": "She went to plead with him at 9:15.",
+	  "alibi": "Dressing room from 9 PM.",
+	  "contradictions": [
+        "Her lipstick is on a cup, yet she says she never visited."
+	  ],
+	  "reactions": {
+		"c2": "I saw him at 9:15. I drank my own tea and left."
+	  },
+	  "sprite": "B",
+	  "faces": {
+		"c2": "sad"
+	  },
+	  "gives": [
+		"c6",
+        "c7"
+	  ]
+	},
+	{
+	  "id": "s2",
+	  "name": "Dev Malhotra",
+	  "role": "Understudy",
+	  "age": 24,
+	  "personality": "Eager, jumpy",
+	  "motive": "He wanted the lead at any cost.",
+	  "statement": "I was on stage practising lines, even in the dark.",
+	  "secret": "He was photographing Sethi's casting notes.",
+	  "alibi": "On stage all evening.",
+	  "contradictions": [
+        "Claims to have practised in the dark, but had the casting notes on his phone."
+	  ],
+	  "reactions": {
+		"c6": "I only looked. I didn't touch him."
+	  },
+	  "sprite": "A",
+	  "faces": {
+		"c6": "nervous"
+	  },
+	  "gives": [
+		"c2",
+        "c8"
+	  ]
+	},
+	{
+	  "id": "s3",
+	  "name": "Farah Sheikh",
+	  "role": "Costume designer",
+	  "age": 45,
+	  "personality": "Precise, bitter",
+	  "motive": "Sethi took credit for her work for years.",
+	  "statement": "I was sewing the crown in the wardrobe room.",
+	  "secret": "She had already signed with a rival company.",
+	  "alibi": "Wardrobe room all evening.",
+	  "contradictions": [
+        "Says she never left, but a crown thread is in the green room."
+	  ],
+	  "reactions": {
+		"c7": "I dropped the crown off before nine. Before the tea."
+	  },
+	  "sprite": "Dasha",
+	  "faces": {
+		"c7": "unhappy"
+	  },
+	  "gives": [
+		"c3",
+        "c1"
+	  ]
+	},
+	{
+	  "id": "s4",
+	  "name": "Kabir Nair",
+	  "role": "Stage manager",
+	  "age": 37,
+	  "personality": "Helpful, smooth",
+	  "motive": "Sethi had found the ticket money he was skimming.",
+	  "statement": "I never left the lighting booth. I fixed the fuse from the panel up there.",
+	  "secret": "He has been skimming ticket sales for a year.",
+	  "alibi": "Lighting booth from 9 PM.",
+	  "contradictions": [
+        "The fuse box is beside the green room, not in the booth."
+	  ],
+	  "reactions": {
+		"c4": "A fuse is a fuse. I reset it from the booth.",
+		"c5": "Plenty of people borrow my keys.",
+		"c3": "The crew makes the tea, not me."
+	  },
+	  "sprite": "C",
+	  "faces": {
+		"c4": "nervous",
+		"c5": "angry",
+		"c3": "unhappy"
+	  },
+	  "gives": [
+		"c6",
+        "c7"
+	  ]
+	}
+  ],
+  "clues": [
+	{
+	  "id": "c1",
+	  "name": "Cue sheet",
+	  "detail": "Kabir's sheet by the door has no entries from 9:35 to 10:00."
+	},
+	{
+	  "id": "c2",
+	  "name": "Two cups",
+	  "detail": "On the sideboard: one with lipstick, washed clean inside. One with bitter residue."
+	},
+	{
+	  "id": "c3",
+	  "name": "Tea tray",
+	  "detail": "A tray note in Kabir's handwriting: 'Sir, 9:45.'"
+	},
+	{
+	  "id": "c4",
+	  "name": "Fuse box",
+	  "detail": "Beside the green room, not in the booth. The fuse was pulled out, not blown."
+	},
+	{
+	  "id": "c5",
+	  "name": "Prop key",
+	  "detail": "The poison cupboard key, on Kabir's ring, behind a portrait."
+	},
+	{
+	  "id": "c6",
+	  "name": "Casting photos",
+	  "detail": "Dev's phone shows Sethi's notes, taken at 9:20."
+	},
+	{
+	  "id": "c7",
+	  "name": "Crown thread",
+	  "detail": "Gold thread on the chair. The crown was delivered at 8:50."
+	},
+	{
+	  "id": "c8",
+	  "name": "Box office book",
+	  "detail": "Ticket totals that don't add up."
+	}
+  ],
+  "room_clues": [
+	"c5",
+	"c1",
+	"c2",
+	"c7",
+    "c4"
+  ],
+  "psychological_analysis": {
+	"enabled": true,
+	"mechanics": [
+	  "Contradiction detection",
+	  "Selective questioning",
+      "Bluff detection"
+	],
+	"warning": "Nervousness is not proof. Corroborate everything."
+  },
+  "interrogation": {
+	"questions": [
+	  "Where were you at the time of death?",
+	  "When did you last see the victim?",
+      "Who gains from this death?"
+	],
+	"special_questions": [
+      "What haven't you told me?"
+	]
+  },
+  "solution": {
+	"culprit": "s4",
+	"required_clues": [
+	  "c3",
+	  "c4",
+      "c5"
+	],
+	"explanation": "Kabir pulled the fuse to make darkness, carried in the tea at 9:45 and had the only key to the poison cupboard. He could not have reset that fuse from the booth."
+  }
+}
