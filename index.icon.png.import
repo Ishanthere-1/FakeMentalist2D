@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg4jtmtqunl5l"
-path="res://.godot/imported/index..png-b222f1dfec0250a73b2f06e0a918fbc1.ctex"
+uid="uid://b47sbie6wqcsy"
+path="res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://playable.fakementalist2d/index..png"
-dest_files=["res://.godot/imported/index..png-b222f1dfec0250a73b2f06e0a918fbc1.ctex"]
+source_file="res://index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"]
 
 [params]
 

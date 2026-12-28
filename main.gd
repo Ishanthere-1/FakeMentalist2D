@@ -17,7 +17,9 @@ var board: Control
 var spot_layer: Control
 const SPOT_FAINT = 0.22
 const SPOT_HOVER = 0.22
-var debug_spots = true
+const MAX_GUESSES := 3
+var wrong_guesses := 0
+var score:= 100
 var spots:= [
 	{"name": "the wall portraits", "rect": Rect2(0.14,0.24,0.13,0.16)},
 	{"name": "the door", "rect": Rect2(0.51,0.51,0.10,0.20)},
@@ -33,7 +35,6 @@ func _ready() -> void:
 		$SidePanel/PanelScroll/VBox/Result.text = "Could not open the case file."
 		return
 	case_data = JSON.parse_string(file.get_as_text())
-	$SidePanel/PanelScroll/VBox/Title.text = case_data["title"]
 	$SidePanel/PanelScroll/VBox/Title.text = case_data["title"]
 	$SidePanel/PanelScroll/VBox/Brief.text = case_data["brief"]
 	if case_data.has("timeline"):
@@ -57,7 +58,6 @@ func _ready() -> void:
 	$SidePanel/PanelScroll/VBox/Brief.add_theme_color_override("font_color", INK)
 	$SidePanel/PanelScroll/VBox/Result.add_theme_color_override("font_color", INK)
 	build_suspects()
-	build_clues()
 	$SidePanel/PanelScroll/VBox/AccuseButton.pressed.connect(_on_accuse_button_pressed)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/TalkButton.pressed.connect(_on_talk)
 	$Dialogue/PanelContainer/VBoxContainer/HBoxContainer/AskButton.pressed.connect(_on_ask)
@@ -69,9 +69,6 @@ func _ready() -> void:
 	$EndScreen/EndLabel.add_theme_font_override("font", load(FONT_HEAD))
 	_layout.call_deferred()
 	build_spots.call_deferred()
-
-func build_clues() -> void:
-	pass
 
 func has_clue(clue_id: String) -> bool:
 	for cb in $SidePanel/PanelScroll/VBox/Cluelist .get_children():
@@ -85,7 +82,7 @@ func add_clue(clue_id: String) -> void:
 	for c in case_data["clues"]:
 		if c["id"] == clue_id:
 			var box:=CheckBox.new()
-			box.text = c["name"] + ":" + c["detail"]
+			box.text = c["name"] + ": " + c["detail"]
 			box.autowrap_mode= TextServer.AUTOWRAP_WORD_SMART
 			box.set_meta("clue_id", clue_id)
 			box.custom_minimum_size = Vector2(360,0)
@@ -96,7 +93,7 @@ func build_suspects() -> void:
 	var group:= ButtonGroup.new()
 	for s in case_data["suspects"]:
 		var b := Button.new()
-		b.text = s["name"] + "-" + s["role"]
+		b.text = s["name"] + " - " + s["role"]
 		b.toggle_mode = true
 		b.button_group = group
 		b.tooltip_text = s["statement"]
@@ -126,8 +123,9 @@ func pick_suspect(id:String, line:String, who: String) -> void:
 
 func _on_accuse_button_pressed() -> void:
 	Global.click() 
+	var result: Label = $SidePanel/PanelScroll/VBox/Result
 	if picked_suspect == "":
-		$SidePanel/PanelScroll/VBox/Result.text = "Pick a suspect first."
+		result.text = "Pick a suspect first."
 		return
 	var solution: Dictionary = case_data["solution"]
 	var presented := []
@@ -135,14 +133,22 @@ func _on_accuse_button_pressed() -> void:
 		if cb.button_pressed:
 			presented.append(cb.get_meta("clue_id"))
 	if picked_suspect != solution["culprit"]:
-		$SidePanel/PanelScroll/VBox/Result.text = "Wrong person. That's not who did it."
+		wrong_guesses += 1
+		if wrong_guesses >= MAX_GUESSES:
+			result.text = "Three wrong accusations. You're off the case. Restarting..."
+			$SidePanel/PanelScroll/VBox/AccuseButton.disabled = true
+			await get_tree().create_timer(3.0).timeout
+			get_tree().reload_current_scene()
+		else:
+			result.text = "Wrong person. Accusations left: " + str(MAX_GUESSES - wrong_guesses)
 		return
 	for need in solution["required_clues"]:
 		if not presented.has(need):
-			$SidePanel/PanelScroll/VBox/Result.text = "Right person, but you can't prove it. Something is missing( find something from which you can prove it.)"
+			result.text = "Right person, but you can't prove it yet. Something is missing( find something from which you can prove it.)"
 			return
-	var mins:= int((Time.get_ticks_msec() - started_at)/ 60000.0)
-	end_game("CASE CLOSED\n" + picked_name + " was the Culprit.\n\nSolved in " + str(mins) + "min")
+	var extra: int = presented.size() - solution["required_clues"].size()
+	score = max(0,100 - wrong_guesses*25 - extra*10)
+	end_game()
 
 func show_reaction(on: bool, clue_id: String) -> void:
 	if not on:
@@ -164,7 +170,7 @@ func _on_ask() -> void:
 	for cid in gives:
 		if not has_clue(cid):
 			add_clue(cid)
-			$Dialogue.say(picked_name, "Fine." + clue_detail(cid))
+			$Dialogue.say(picked_name, "Fine. " + clue_detail(cid))
 			return
 	$Dialogue.say(picked_name, "Ask me what you like. I already told you everything that I know.")
 
@@ -197,7 +203,7 @@ func set_face(who: String, mood: String) -> void:
 func _on_case_file() -> void:
 	$SidePanel.visible = not $SidePanel.visible
 
-func end_game(text: String) -> void:
+func end_game() -> void:
 	Global.mark_solved(case_data["id"])
 	build_verdict()
 
@@ -246,19 +252,12 @@ func verdict_text() -> String:
 		if s["id"] == solution["culprit"]:
 			who = s["name"]
 			role = s["role"]
-	var out:= who + "," + role + ", did it.\n\nWHAT PROVES IT"
+	var out:= who + ", " + role + ", did it.\n\nWHAT PROVES IT"
 	for need in solution["required_clues"]:
-		out += "\n\n" + clue_name(need) + ":" + clue_detail(need)
+		out += "\n\n" + clue_name(need) + ": " + clue_detail(need)
 	var mins:= int((Time.get_ticks_msec() - started_at)/60000.0) 
-	out += "\n\nSolved in " + str(mins) + " min."
+	out += "\n\nSolved in " + str(mins) + " min. \nDetective score: " + str(score) + "/100"
 	return out
-
-func _on_end_click(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		if Global.next_case():
-			get_tree().change_scene_to_file("res://main.tscn")
-		else:
-			get_tree().change_scene_to_file("res://menu.tscn")
 
 func clue_detail(clue_id: String) -> String:
 	for c in case_data["clues"]:
@@ -281,12 +280,6 @@ func _layout() -> void:
 				t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 				t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				t.size_flags_vertical = Control.SIZE_SHRINK_END
-	if cast:
-		for n in find_children("*", "TextureRect", true, false):
-			var bg:= n as TextureRect
-			if cast.is_ancestor_of(bg):
-				continue
-				_rect(bg, 0, 0, 1, 1, 420, 0, 0, 0)
 	if dlg:
 		_rect(dlg, 0,1,1,1,420,-180,0,0)
 	if side:
@@ -304,27 +297,6 @@ func _rect(c: Control, al: float, at: float, ar: float, ab: float, l: float, t: 
 	c.offset_top = t
 	c.offset_right = r
 	c.offset_bottom = b
-
-const SAVE_PATH := "user://progress.json"
-
-func load_progress() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return {}
-	var f:= FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if f == null:
-		return{}
-	var d = JSON.parse_string(f.get_as_text())
-	f.close()
-	if typeof(d) != TYPE_DICTIONARY:
-		return{}
-	return d
-
-func save_progress(data: Dictionary) -> void:
-	var f:= FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		return 
-	f.store_string(JSON.stringify(data))
-	f.close()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_B:
@@ -439,17 +411,17 @@ func build_spots() -> void:
 		_rect(b, r.position.x, r.position.y, r.position.x + r.size.x, r.position.y + r.size.y, 0, 0, 0, 0)
 
 func _spot_hover(cr: ColorRect, on: bool) -> void:
-	cr.color - Color(1,1,1, SPOT_HOVER) if on else Color(1,1,1,SPOT_FAINT)
+	cr.color.a = SPOT_HOVER if on else SPOT_FAINT
 
 func search_spot(i: int) -> void:
 	Global.click()
-	var clues: Array = case_data["clues"]
-	if i >= clues.size():
-		$Dialogue.say("You", "Nothing there.")
+	var room: Array = case_data.get("room_clues", [])
+	var cid: String = room[i] if i < room.size() else""
+	if cid == "":
+		$Dialogue.say("You", "Nothing useful about " + spots[i]["name"] + ".")
 		return
-	var cid: String = clues[i]["id"]
 	if has_clue(cid):
-		$Dialogue.say("You", "You already went through " + str(spots[i]["name"]) + ".")
+		$Dialogue.say("You", "You already went through " + spots[i]["name"] + ".")
 		return
 	add_clue(cid)
-	$Dialogue.say("You", "You check " + str(spots[i]["name"]) + " and find: " + clue_detail(cid))
+	$Dialogue.say("You", "You check " + spots[i]["name"] + " and find : " + clue_detail(cid))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqx63e3c2u4nw"
-path="res://.godot/imported/index..apple-touch-icon.png-751c9fab5c86f341c8c346016e1f9bb6.ctex"
+uid="uid://bpetrgg5nl2cy"
+path="res://.godot/imported/index.png-d912ba826bf2ed24483683e1eea00aa1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://playable.fakementalist2d/index..apple-touch-icon.png"
-dest_files=["res://.godot/imported/index..apple-touch-icon.png-751c9fab5c86f341c8c346016e1f9bb6.ctex"]
+source_file="res://chaljabhai/index.png"
+dest_files=["res://.godot/imported/index.png-d912ba826bf2ed24483683e1eea00aa1.ctex"]
 
 [params]
 

@@ -38,5 +38,6 @@
   { "id": "c4", "name": "Locker key", "detail": "Station cash locker key, in the drain behind the tea stall." },
   { "id": "c5", "name": "Footprints", "detail": "Wet prints, size nine, from the stall to the signal box." }
  ],
+"room_clues": ["c2", "c3", "c4", "c5", "c1"],
  "solution": { "culprit": "s2", "required_clues": ["c1", "c3", "c4"] }
 }

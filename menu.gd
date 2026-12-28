@@ -35,7 +35,7 @@ func _case_label(path: String) -> String:
 	var d = JSON.parse_string(f.get_as_text())
 	var label: String = d.get("title", "")
 	if Global.solved.has(d.get("id","")):
-		label += "[Solved]"
+		label += " [Solved]"
 	return label
 
 func toggle_help() -> void:
